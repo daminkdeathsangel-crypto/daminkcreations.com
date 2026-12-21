@@ -1,0 +1,2199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>DAM.iNK — Wings Up. Heart Wild.</title>
+<meta name="description" content="DAM.iNK gothic streetwear. Wings, reapers, angels, and faith.">
+<style>
+:root{
+  --bg:#0a0908; --bg2:#12100e; --panel:#171412; --line:#2c2620;
+  --bone:#f2ead9; --bone-dim:#c9bda6; --muted:#9a8f7c;
+  --red:#c1121f; --red-bright:#e5383b; --gold:#c9a227; --gold-light:#e8cf7a;
+  --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --cond:Haettenschweiler,"Arial Narrow Bold","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--bone);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;line-height:1.5;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+body.locked{overflow:hidden}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px;border-radius:2px}
+::selection{background:var(--red);color:#fff}
+
+/* film grain */
+.grain{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;gap:1rem;
+  padding:.65rem clamp(1rem,4vw,2.5rem);
+  background:linear-gradient(180deg,rgba(10,9,8,.92),rgba(10,9,8,.72) 70%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(201,162,39,.18);
+}
+.wordmark{font-family:var(--serif);font-weight:700;font-size:1.45rem;letter-spacing:.06em;text-decoration:none;line-height:1;padding:.35rem 0}
+.wordmark .dot{color:var(--red-bright)}
+nav{margin-left:auto;display:flex;gap:.25rem;align-items:center}
+nav a{
+  text-decoration:none;font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;
+  font-size:.95rem;color:var(--bone-dim);padding:.7rem .6rem;min-height:44px;display:inline-flex;align-items:center;
+}
+nav a:hover{color:var(--bone)}
+.bag-btn{
+  display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);
+  padding:.45rem .8rem;border-radius:999px;font-family:var(--cond);letter-spacing:.12em;
+  text-transform:uppercase;font-size:.9rem;background:rgba(23,20,18,.8);
+}
+.bag-btn:hover{border-color:var(--gold)}
+.bag-count{
+  background:var(--red);color:#fff;min-width:1.4rem;height:1.4rem;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;padding:0 .3rem;
+}
+@media(max-width:560px){
+  header{gap:.35rem;padding:.55rem .7rem}
+  nav{gap:0}
+  nav a{padding:.65rem .32rem;font-size:.78rem;letter-spacing:.07em}
+  .wordmark{font-size:1.05rem}
+  .bag-btn{padding:.35rem .55rem;font-size:.78rem;gap:.3rem}
+  .bag-count{min-width:1.2rem;height:1.2rem;font-size:.72rem}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%;
+  animation:heroDrift 24s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 88%,rgba(193,18,31,.28),transparent 65%),
+    linear-gradient(180deg,rgba(10,9,8,.55) 0%,transparent 30%,transparent 45%,rgba(10,9,8,.88) 82%,var(--bg) 100%);}
+.hero-inner{position:relative;z-index:2;width:100%;padding:7rem clamp(1rem,5vw,3.5rem) clamp(2.2rem,6vh,4rem)}
+.hero-cross{color:var(--gold);font-size:1.3rem;letter-spacing:1.2em;margin:0 0 .4rem;text-shadow:0 2px 18px rgba(0,0,0,.8)}
+.masthead{
+  margin:0;font-family:var(--serif);font-weight:700;line-height:.92;letter-spacing:.01em;
+  font-size:clamp(4.2rem,17vw,13rem);
+  background:linear-gradient(100deg,#8a6d1c 0%,var(--gold-light) 22%,#fff6d8 38%,var(--gold) 52%,#7a5c14 68%,var(--gold-light) 86%,#8a6d1c 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:foil 7s ease-in-out infinite;
+  filter:drop-shadow(0 6px 28px rgba(0,0,0,.75));
+}
+@keyframes foil{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.hero-line{margin:.9rem 0 1.6rem;font-size:clamp(1.15rem,3.4vw,1.6rem);color:var(--bone);text-shadow:0 2px 14px rgba(0,0,0,.9);font-weight:600}
+.hero-line span{color:var(--gold-light)}
+.cta{
+  display:inline-flex;align-items:center;gap:.6rem;background:var(--red);color:#fff;text-decoration:none;
+  font-family:var(--cond);letter-spacing:.16em;text-transform:uppercase;font-size:1.05rem;
+  padding:.95rem 1.9rem;min-height:52px;border:1px solid rgba(255,255,255,.18);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);
+  transition:background .2s,transform .2s;
+}
+.cta:hover{background:var(--red-bright);transform:translateY(-2px)}
+.cta:active{transform:translateY(0) scale(.98)}
+
+/* ---------- marquee ---------- */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--bg2);padding:.8rem 0;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:scroll 26s linear infinite;will-change:transform}
+.marquee span{font-family:var(--cond);letter-spacing:.28em;text-transform:uppercase;font-size:1rem;color:var(--bone-dim);padding-right:1rem}
+.marquee b{color:var(--red-bright);font-weight:400}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:clamp(3rem,8vh,5.5rem) clamp(1rem,5vw,3.5rem);max-width:1440px;margin:0 auto}
+.sec-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+h2{font-family:var(--serif);font-size:clamp(2.1rem,6vw,3.4rem);margin:0;line-height:1.05}
+h2 .cross{color:var(--red-bright);font-size:.7em;vertical-align:.12em}
+.sec-sub{color:var(--muted);margin:0;font-size:1rem}
+
+/* search + filters */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shop-search{display:flex;gap:.55rem;align-items:stretch;max-width:560px;margin-bottom:1rem}
+.shop-search input{
+  flex:1;min-width:0;min-height:48px;padding:.7rem 1.15rem;font:inherit;
+  background:#0d0b0a;color:var(--bone);border:1px solid var(--line);border-radius:999px;
+  -webkit-appearance:none;appearance:none;
+}
+.shop-search input::placeholder{color:var(--muted)}
+.shop-search input:focus{border-color:var(--gold);outline:none}
+.shop-search input:focus-visible{outline:2px solid var(--gold-light);outline-offset:2px}
+.search-clear{
+  flex:none;border:1px solid var(--line);border-radius:999px;padding:.55rem 1.15rem;min-height:48px;
+  font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;color:var(--bone-dim);
+  transition:border-color .2s,color .2s;
+}
+.search-clear:hover{border-color:var(--gold);color:var(--bone)}
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.8rem}
+.filter{
+  border:1px solid var(--line);border-radius:999px;padding:.55rem 1.15rem;min-height:44px;
+  font-family:var(--cond);letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;color:var(--bone-dim);
+  transition:border-color .2s,color .2s,background .2s;
+}
+.filter:hover{border-color:var(--gold);color:var(--bone)}
+.filter[aria-pressed="true"]{background:var(--bone);color:#14110d;border-color:var(--bone);font-weight:700}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.8rem,2.5vw,1.6rem)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1120px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{
+  text-align:left;padding:0;background:var(--panel);border:1px solid var(--line);
+  overflow:hidden;display:flex;flex-direction:column;width:100%;
+  transition:border-color .25s,transform .25s;
+}
+.card:hover{border-color:rgba(201,162,39,.65);transform:translateY(-3px)}
+.card:active{transform:scale(.985)}
+.card .ph{display:block;position:relative;overflow:hidden;aspect-ratio:3/4;background:#1d1915;width:100%}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.05)}
+.card .tag{
+  position:absolute;top:.6rem;left:.6rem;background:rgba(10,9,8,.82);color:var(--gold-light);
+  font-family:var(--cond);letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;
+  padding:.3rem .6rem;border:1px solid rgba(201,162,39,.4);
+}
+.card .meta{padding:.85rem .95rem 1rem;display:flex;flex-direction:column;gap:.15rem}
+.card .name{font-weight:700;font-size:1rem;line-height:1.25}
+.card .cat{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;font-family:var(--cond)}
+.card .price{color:var(--gold-light);font-size:.95rem;font-weight:700;margin-top:.3rem}
+.card.hide{display:none}
+.empty-note{color:var(--muted);display:none;text-align:center;padding:2.5rem 1rem;font-size:1.05rem}
+.empty-note.show{display:block}
+
+/* ---------- lookbook ---------- */
+#lookbook{max-width:none;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.look-inner{max-width:1440px;margin:0 auto}
+.look-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(.8rem,2.5vw,1.6rem)}
+@media(min-width:900px){
+  .look-grid{grid-template-columns:repeat(4,1fr)}
+  .look-grid figure.tall{grid-row:span 2}
+  .look-grid figure.wide{grid-column:span 2}
+}
+.look-grid figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--line);background:#1d1915}
+.look-grid img{width:100%;height:100%;min-height:220px;object-fit:cover;aspect-ratio:3/4;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.look-grid figure.tall img{aspect-ratio:auto;height:100%}
+.look-grid figure:hover img{transform:scale(1.04)}
+.look-grid figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:1.6rem .9rem .8rem;
+  background:linear-gradient(180deg,transparent,rgba(10,9,8,.88));
+  font-family:var(--cond);letter-spacing:.16em;text-transform:uppercase;font-size:.9rem;
+}
+.look-grid figcaption small{display:block;color:var(--gold-light);letter-spacing:.1em;font-size:.78rem;margin-top:.15rem}
+
+/* ---------- about / drop ---------- */
+.about-cols{display:grid;gap:2rem}
+@media(min-width:860px){.about-cols{grid-template-columns:1.2fr .8fr;align-items:center}}
+.about p{font-size:clamp(1.05rem,2.4vw,1.3rem);color:var(--bone-dim);max-width:38rem;margin:0 0 1rem}
+.about p strong{color:var(--bone)}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.motifs{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}
+.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1.6rem}
+.labels figure{margin:0}
+.labels img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--line)}
+.labels figcaption{color:var(--muted);font-size:.8rem;margin-top:.4rem;text-transform:uppercase;letter-spacing:.08em;font-family:var(--cond)}
+.motifs span{border:1px solid var(--line);padding:.5rem 1rem;border-radius:999px;font-family:var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);font-size:.9rem}
+
+.drop{border:1px solid rgba(201,162,39,.35);background:
+  radial-gradient(ellipse 80% 120% at 50% 0%,rgba(193,18,31,.16),transparent 60%),var(--panel);
+  padding:clamp(1.6rem,5vw,3rem);text-align:center}
+.drop h2{margin-bottom:.6rem}
+.drop p{color:var(--bone-dim);margin:0 auto 1.5rem;max-width:30rem}
+.drop form{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.drop input{
+  flex:1 1 260px;max-width:380px;min-height:52px;padding:.8rem 1rem;font:inherit;
+  background:#0d0b0a;color:var(--bone);border:1px solid var(--line);border-radius:0;
+}
+.drop input::placeholder{color:var(--muted)}
+.drop button[type="submit"]{
+  background:var(--gold);color:#171205;font-family:var(--cond);letter-spacing:.16em;
+  text-transform:uppercase;font-size:1rem;padding:.8rem 1.7rem;min-height:52px;font-weight:700;
+}
+.drop button[type="submit"]:hover{background:var(--gold-light)}
+.drop-msg{margin:1.1rem 0 0!important;color:var(--gold-light);font-weight:600;min-height:1.5em}
+.drop-msg.err{color:var(--red-bright)}
+
+footer{border-top:1px solid var(--line);padding:2.4rem clamp(1rem,5vw,3.5rem) 3rem;text-align:center;color:var(--muted)}
+footer .wordmark{font-size:1.8rem;color:var(--bone)}
+footer p{margin:.7rem 0 0;font-size:.95rem}
+
+/* reveal */
+.reveal{opacity:1}
+[hidden]{display:none!important}
+
+/* ---------- overlays ---------- */
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(5,4,3,.78);backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+
+.quick{
+  position:fixed;z-index:80;left:50%;top:50%;width:min(920px,94vw);max-height:92svh;overflow:auto;
+  transform:translate(-50%,-46%);opacity:0;pointer-events:none;
+  background:var(--panel);border:1px solid rgba(201,162,39,.4);
+  transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.25,1);
+}
+.quick.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
+.quick-grid{display:grid}
+@media(min-width:720px){.quick-grid{grid-template-columns:1fr 1fr}}
+.quick img{width:100%;height:100%;max-height:52svh;object-fit:cover}
+@media(min-width:720px){.quick img{max-height:92svh}}
+.quick-body{padding:clamp(1.3rem,4vw,2.2rem);display:flex;flex-direction:column}
+.quick-body .cat{color:var(--gold-light);font-family:var(--cond);letter-spacing:.18em;text-transform:uppercase;font-size:.85rem;margin:0}
+.quick-body h3{font-family:var(--serif);font-size:clamp(1.7rem,4.5vw,2.4rem);margin:.35rem 0 .4rem;line-height:1.1}
+.quick-body .note{color:var(--bone-dim);margin:0 0 .4rem}
+.quick-body .price{color:var(--gold-light);font-weight:700;font-size:1.25rem;margin:0 0 1.3rem}
+.size-label{font-family:var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-size:.85rem;margin:0 0 .6rem}
+.sizes{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.size{border:1px solid var(--line);min-width:52px;padding:.6rem .8rem;font-weight:600;transition:all .15s}
+.size:hover{border-color:var(--gold)}
+.size[aria-pressed="true"]{background:var(--bone);color:#14110d;border-color:var(--bone)}
+.add-btn{
+  margin-top:auto;background:var(--red);color:#fff;font-family:var(--cond);letter-spacing:.16em;
+  text-transform:uppercase;font-size:1.05rem;padding:1rem;min-height:54px;width:100%;
+}
+.add-btn:hover{background:var(--red-bright)}
+.add-btn:active{transform:scale(.985)}
+.close-x{
+  position:absolute;top:.6rem;right:.6rem;z-index:2;width:44px;height:44px;border-radius:999px;
+  background:rgba(10,9,8,.85);border:1px solid var(--line);font-size:1.25rem;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.close-x:hover{border-color:var(--gold)}
+
+.drawer{
+  position:fixed;z-index:80;top:0;right:0;height:100dvh;width:min(400px,92vw);
+  background:var(--panel);border-left:1px solid rgba(201,162,39,.35);
+  transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.8,.25,1);
+  display:flex;flex-direction:column;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.2rem;border-bottom:1px solid var(--line)}
+.drawer-head h3{margin:0;font-family:var(--serif);font-size:1.5rem}
+.drawer-head .close-x{position:static}
+.bag-items{flex:1;overflow:auto;padding:1rem 1.2rem;display:flex;flex-direction:column;gap:1rem}
+.bag-empty{color:var(--muted);text-align:center;margin-top:2.5rem}
+.bag-item{display:flex;gap:.9rem;align-items:center;border:1px solid var(--line);padding:.6rem;background:var(--bg2)}
+.bag-item img{width:58px;height:72px;object-fit:cover;flex:none}
+.bag-item .bi-name{font-weight:700;line-height:1.25}
+.bag-item .bi-size{color:var(--muted);font-size:.88rem}
+.bag-item .remove{margin-left:auto;color:var(--bone-dim);text-decoration:underline;padding:.6rem;min-height:44px}
+.bag-item .remove:hover{color:var(--red-bright)}
+.drawer-foot{border-top:1px solid var(--line);padding:1.1rem 1.2rem 1.3rem}
+.drawer-foot p{margin:0;color:var(--bone-dim);text-align:center}
+.bag-subtotal{display:flex;justify-content:space-between;font-weight:700;color:var(--bone);font-size:1.05rem;margin-bottom:.8rem !important}
+.drawer-foot strong{color:var(--gold-light)}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+  .marquee-track{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <a class="wordmark" href="#top" aria-label="DAM.iNK home">DAM<span class="dot">.</span>iNK</a>
+  <nav aria-label="Main">
+    <a href="#shop">Shop</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#about">About</a>
+    <button class="bag-btn" id="bagBtn" type="button" aria-label="Open bag">
+      Bag <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <img class="hero-img" data-dam-img="0" alt="Black Wild Heart Forever Free off-shoulder top with a winged emblem, laid out with denim shorts and a DAM.iNK belt">
+    <div class="hero-inner">
+      <p class="hero-cross" aria-hidden="true">✦ ✦ ✦</p>
+      <h1 class="masthead">DAM.iNK</h1>
+      <p class="hero-line">Wings up. <span>Heart wild.</span></p>
+      <a class="cta" href="#shop">Shop the drop ↓</a>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- SHOP -->
+  <section id="shop" aria-labelledby="shopTitle">
+    <div class="sec-head reveal">
+      <h2 id="shopTitle"><span class="cross">†</span> The Drop</h2>
+      <p class="sec-sub">Tap a piece for a closer look.</p>
+    </div>
+    <div class="shop-search reveal">
+      <label class="sr-only" for="shopSearch">Search products by name or category</label>
+      <input id="shopSearch" type="search" placeholder="Search designs — try &ldquo;dragon&rdquo; or &ldquo;tees&rdquo;" autocomplete="off" enterkeyhint="search">
+      <button class="search-clear" id="searchClear" type="button" hidden>Clear</button>
+    </div>
+    <div class="filters reveal" id="filters" role="group" aria-label="Filter products by category"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty-note" id="emptyNote" role="status" aria-live="polite">No matches.</p>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <section id="lookbook" aria-labelledby="lookTitle">
+    <div class="look-inner">
+      <div class="sec-head reveal">
+        <h2 id="lookTitle"><span class="cross">†</span> Lookbook</h2>
+        <p class="sec-sub">Worn loud.</p>
+      </div>
+      <div class="look-grid">
+        <figure class="tall reveal">
+          <img data-dam-img="1" alt="Black and gold Faith quarter-zip with an angel and a reaper" loading="lazy" decoding="async">
+          <figcaption>Faith<small>Angel and reaper, in gold</small></figcaption>
+        </figure>
+        <figure class="reveal">
+          <img data-dam-img="2" alt="White Her Guardian hoodie with black wings and a sword on the back" loading="lazy" decoding="async">
+          <figcaption>Her Guardian<small>Wings on your back</small></figcaption>
+        </figure>
+        <figure class="reveal">
+          <img data-dam-img="3" alt="Pink and purple DAM.iNK custom sneakers with silver wings, a cap, and a bag" loading="lazy" decoding="async">
+          <figcaption>Pink Winged Customs<small>Concept piece</small></figcaption>
+        </figure>
+        <figure class="reveal">
+          <img data-dam-img="4" alt="Black bandana DAM.iNK custom high-top sneaker" loading="lazy" decoding="async">
+          <figcaption>Bandana Custom<small>Black on black</small></figcaption>
+        </figure>
+        <figure class="reveal">
+          <img data-dam-img="5" alt="Black Fire Angel romper with a butterfly and red flames, front and back" loading="lazy" decoding="async">
+          <figcaption>Fire Angel<small>Butterfly and flame</small></figcaption>
+        </figure>
+        <figure class="wide reveal">
+          <img data-dam-img="6" alt="Black DAM.iNK custom sneakers with gold drip detailing" loading="lazy" decoding="async">
+          <figcaption>Gold Drip Customs<small>Concept piece</small></figcaption>
+        </figure>
+        <figure class="reveal">
+          <img data-dam-img="7" alt="Cream and navy celestial hoodie bodysuit with a sun and moons" loading="lazy" decoding="async">
+          <figcaption>Celestial<small>Sun and moon</small></figcaption>
+        </figure>
+        <figure class="reveal">
+          <img data-dam-img="8" alt="Black, hot pink, and volt winged backpack, cap, and sneakers set" loading="lazy" decoding="async">
+          <figcaption>Winged Set<small>Backpack, cap, sneakers</small></figcaption>
+        </figure>
+        <figure class="reveal">
+          <img data-dam-img="9" alt="Black tee with red butterfly wings and DAM.iNK graffiti" loading="lazy" decoding="async">
+          <figcaption>Butterfly Bandana<small>Red wings</small></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about" aria-labelledby="aboutTitle">
+    <div class="about-cols">
+      <div class="reveal">
+        <div class="sec-head"><h2 id="aboutTitle"><span class="cross">†</span> About DAM.iNK</h2></div>
+        <p><strong>DAM.iNK is gothic streetwear.</strong></p>
+        <p><strong>Art &amp; Clothing Line — Dream. Create. Rebel.</strong></p>
+        <p>It is built on wings, reapers, angels, and faith. Tees, hoodies, sets, swim, accessories, custom sneakers, and art prints. Every piece carries the mark.</p>
+        <p>The brand lines run through the work: <strong>HALI</strong>, <strong>Death $ Angel</strong>, <strong>DAM.iNK Creations</strong>, and <strong>Salvic Art Work</strong> — Est. 2023.</p>
+        <p>Made to be worn loud.</p>
+        <p><strong>Made in Hell. Premium apparel. 100% cotton.</strong></p>
+        <div class="labels">
+          <figure><img data-dam-img="10" alt="Glitter drip DAM.iNK neck label reading Made in Hell, 100% Cotton" loading="lazy" decoding="async"><figcaption>Made in Hell</figcaption></figure>
+          <figure><img data-dam-img="11" alt="Green drip DAM.iNK label reading Premium Apparel, 100% Cotton" loading="lazy" decoding="async"><figcaption>Premium apparel</figcaption></figure>
+          <figure><img data-dam-img="12" alt="White and pink DAM.iNK label reading Tokyo, 2024, 100% Cotton" loading="lazy" decoding="async"><figcaption>100% cotton</figcaption></figure>
+          <figure><img data-dam-img="13" alt="Close-up of a black DAM.iNK neck label reading Tokyo, 2024, M, 100% Cotton, with a small pink bunny" loading="lazy" decoding="async"><figcaption>Tokyo / 2024</figcaption></figure>
+          <figure><img data-dam-img="14" alt="Close-up of a DAM.iNK neck label with owl and tiger artwork, reading Premium Apparel, M, 100% Cotton, Made in USA" loading="lazy" decoding="async"><figcaption>Made in USA</figcaption></figure>
+        </div>
+        <div class="motifs" aria-label="DAM.iNK motifs">
+          <span>Wings</span><span>Reapers</span><span>Angels</span><span>Crosses</span><span>Faith</span>
+        </div>
+      </div>
+      <img class="reveal" data-dam-img="15" alt="Black tee with a pink reaper graphic on a mannequin, DAM.iNK on the wall behind" loading="lazy" decoding="async">
+    </div>
+  </section>
+
+  <!-- DROP LIST -->
+  <section aria-labelledby="dropTitle" style="padding-top:0">
+    <div class="drop reveal">
+      <h2 id="dropTitle">Join the drop list</h2>
+      <p>First word on new pieces, sizes, and prices when they land.</p>
+      <form id="dropForm" novalidate>
+        <label class="sr" for="dropEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+        <input id="dropEmail" type="email" name="email" placeholder="your@email.com" autocomplete="email" required>
+        <button type="submit">Sign me up</button>
+      </form>
+      <p class="drop-msg" id="dropMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wordmark">DAM<span class="dot">.</span>iNK</div>
+  <p>Wings up. Heart wild.</p>
+  <p>Checkout is coming soon.</p>
+</footer>
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+
+<div class="quick" id="quick" role="dialog" aria-modal="true" aria-labelledby="quickName" hidden>
+  <button class="close-x" id="quickClose" type="button" aria-label="Close quick view">✕</button>
+  <div class="quick-grid">
+    <img id="quickImg" data-dam-img="16" alt="">
+    <div class="quick-body">
+      <p class="cat" id="quickCat"></p>
+      <h3 id="quickName"></h3>
+      <p class="note" id="quickNote"></p>
+      <p class="price" id="quickPrice"></p>
+      <p class="size-label" id="sizeLabel">Size</p>
+      <div class="sizes" id="sizes" role="group" aria-labelledby="sizeLabel"></div>
+      <button class="add-btn" id="addBtn" type="button">Add to bag</button>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" hidden>
+  <div class="drawer-head">
+    <h3 id="bagTitle">Your bag</h3>
+    <button class="close-x" id="drawerClose" type="button" aria-label="Close bag">✕</button>
+  </div>
+  <div class="bag-items" id="bagItems"></div>
+  <div class="drawer-foot">
+    <p class="bag-subtotal" id="bagSubtotal" hidden><span>Subtotal</span><span id="bagSubtotalAmt"></span></p>
+    <p><strong>Checkout is coming soon.</strong><br>Your picks stay here while you look.</p>
+  </div>
+</aside>
+
+<script src="imgs1.js"></script>
+<script src="imgs2.js"></script>
+<script src="imgs3.js"></script>
+<script src="imgs4.js"></script>
+<script src="imgs5.js"></script>
+<script src="imgs6.js"></script>
+<script src="imgs7.js"></script>
+<script src="imgs8.js"></script>
+<script src="imgs9.js"></script>
+<script src="imgs10.js"></script>
+<script src="imgs11.js"></script>
+<script>document.querySelectorAll("[data-dam-img]").forEach(function(el){el.src=window.DAM_IMGS[+el.getAttribute("data-dam-img")];});</script>
+<script>
+(function(){
+  "use strict";
+  var CLOTHING_SIZES = ["XS","S","M","L","XL"];
+  var SHOE_SIZES = ["6","7","8","9","10","11","12","13"];
+  var PRINT_SIZES = ["Small","Medium","Large"];
+
+  var PRODUCTS = [
+    {id:"wild-heart", name:"Wild Heart Top", label:"Tops", cats:["Tops"], img:window.DAM_IMGS[17],
+     alt:"Black Wild Heart Forever Free off-shoulder top with a winged emblem",
+     note:"Off-shoulder top. Winged emblem on the chest."},
+    {id:"her-guardian", name:"Her Guardian Hoodie", label:"Hoodies", cats:["Hoodies"], img:window.DAM_IMGS[18],
+     alt:"White hoodie with black wings, a sword, and Her Guardian text on the back",
+     note:"White hoodie. Wings and sword on the back."},
+    {id:"faith", name:"Faith Quarter-Zip", label:"Quarter-Zip", cats:["Tops","Hoodies"], img:window.DAM_IMGS[19],
+     alt:"Black and gold quarter-zip with an angel, a reaper, crosses, and Faith text",
+     note:"Black and gold. Angel and reaper on the front."},
+    {id:"pink-reaper", name:"Pink Reaper Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[20],
+     alt:"Black tee with a large pink reaper graphic",
+     note:"Black tee. Pink reaper, front and center."},
+    {id:"reaper-joggers", name:"Reaper Angel Comic Joggers", label:"Bottoms", cats:["Bottoms"], img:window.DAM_IMGS[21],
+     alt:"Green comic-panel jogger pants with reapers and an angel",
+     note:"Comic panels. Reapers on one leg, angel on the other."},
+    {id:"cage-swim", name:"Winged Cage Strap Swim Set", label:"Swim", cats:["Swim","Sets"], img:window.DAM_IMGS[22],
+     alt:"Black cage-strap swim set with a winged emblem and DAM.iNK text",
+     note:"Cage straps up top. Winged emblem on the chest."},
+    {id:"skull-set", name:"Skulls Head To Toe Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[23],
+     alt:"White and black skull reaper hoodie and matching leggings set",
+     note:"Hoodie and leggings. Skulls head to toe."},
+    {id:"winged-23", name:"Winged 23 Set", label:"Sets", cats:["Sets","Swim"], img:window.DAM_IMGS[24],
+     alt:"Black and red winged tank, bikini, and denim shorts set",
+     note:"Tank, bikini, and denim shorts. Red trim throughout."},
+    {id:"spiked-set", name:"Spikes Pins & Chains Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[25],
+     alt:"White, black, and red spiked two-piece set on a mannequin",
+     note:"Spikes, pins, and chains. Red belt to finish."},
+    {id:"fire-angel", name:"Fire Angel Romper", label:"Romper", cats:["Sets"], img:window.DAM_IMGS[26],
+     alt:"Black romper with a gold butterfly and red flames, front and back",
+     note:"Butterfly up front. Flames front and back."},
+    {id:"camo-set", name:"Navy Pink Camo Cut-Out Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[27],
+     alt:"Navy and pink camo cut-out top and leggings set",
+     note:"Navy and pink camo. Cut-outs top and bottom."},
+    {id:"hoodie-shorts", name:"Black & Blue Winged Hoodie Short Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[28],
+     alt:"Black graphic hoodie short set and blue winged hoodie short set on mannequins",
+     note:"Two colorways. Black graphic or blue winged."},
+    {id:"teal-graffiti", name:"Teal Graffiti Cap Sneakers", label:"Footwear", cats:["Footwear"], img:window.DAM_IMGS[29],
+     alt:"Teal and white DAM.iNK graffiti custom high-top sneakers with a matching cap",
+     note:"DAM.iNK custom concept piece. Cap to match.", shoe:true},
+    {id:"white-winged", name:"White Winged Charm Sneakers", label:"Footwear", cats:["Footwear"], img:window.DAM_IMGS[30],
+     alt:"White DAM.iNK custom high-top sneakers with winged charms",
+     note:"DAM.iNK custom concept piece. Winged charms on the laces.", shoe:true},
+    {id:"bandana", name:"Black Bandana Print Sneaker", label:"Footwear", cats:["Footwear"], img:window.DAM_IMGS[31],
+     alt:"Black bandana-print DAM.iNK custom high-top sneaker",
+     note:"DAM.iNK custom concept piece. Bandana print throughout.", shoe:true},
+    {id:"teal-winged", name:"Teal Winged Emblem Sneakers", label:"Footwear", cats:["Footwear"], img:window.DAM_IMGS[32],
+     alt:"White and teal custom sneakers with a winged emblem and a matching cap",
+     note:"DAM.iNK custom concept piece. Winged emblem on the side.", shoe:true},
+    {id:"gold-drip", name:"Black Gold Drip Sneakers", label:"Footwear", cats:["Footwear"], img:window.DAM_IMGS[33],
+     alt:"Black DAM.iNK custom sneakers with gold drip detailing",
+     note:"DAM.iNK custom concept piece. Gold drip over black.", shoe:true},
+    {id:"pink-winged", name:"Pink Silver Wing Sneakers", label:"Footwear", cats:["Footwear"], img:window.DAM_IMGS[34],
+     alt:"Pink and purple DAM.iNK custom sneakers with silver wings, a cap, and a bag",
+     note:"DAM.iNK custom concept piece. Silver wings on the heel.", shoe:true},
+    {id:"butterfly-tee", name:"Venom Butterfly Bandana Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[35],
+     alt:"Black tee with a red butterfly-wing portrait, bandana, and DAM.iNK graffiti",
+     note:"Red butterfly wings. Graffiti mark underneath."},
+    {id:"crown-rose-tee", name:"Thorn Crown & Rose Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[36],
+     alt:"Folded black tee with a crown, a red rose, and DAM.iNK text",
+     note:"Crown over a rose. Thorns all around."},
+    {id:"rose-portrait-tee", name:"Rose Portrait Graffiti Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[37],
+     alt:"Black tee with a portrait holding a rose and red and blue DAM.iNK graffiti",
+     note:"Portrait and rose. Red and blue graffiti."},
+    {id:"cosmic-skull-tee", name:"Cosmic Skull Rainbow Tears Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[38],
+     alt:"Black tee with planets, a skull, and rainbow tears",
+     note:"Planets, a skull, and rainbow tears."},
+    {id:"galaxy-witch-tee", name:"Galaxy Witch Skulls Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[39],
+     alt:"Black tee with a galaxy portrait and small skulls",
+     note:"Galaxy colors. Skulls in the hood."},
+    {id:"rainbow-glitter-tee", name:"Rainbow Glitter Drip Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[40],
+     alt:"Black tee with a rainbow glitter portrait and DAM.iNK graffiti",
+     note:"Rainbow glitter, head to hem."},
+    {id:"split-skull-tee", name:"Half Skull Half Glitter Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[41],
+     alt:"Black tee with a split skull glitter portrait and DAM.iNK graffiti",
+     note:"Half skull, half glitter."},
+    {id:"celestial-hoodie", name:"Celestial Sun Moon Bodysuit", label:"Hoodies", cats:["Hoodies"], img:window.DAM_IMGS[42],
+     alt:"Cream and navy cut-out hoodie bodysuit with a sun, moons, and stars",
+     note:"Sun and moon. Cut-out front, winged hood."},
+    {id:"moon-set", name:"Moon & Stars Wide-Leg Set", label:"Sets", cats:["Sets","Hoodies","Bottoms"], img:window.DAM_IMGS[43],
+     alt:"Black celestial wide-leg set with moons, stars, and DAM.iNK text",
+     note:"Moons and stars. Wide leg, long tie belt."},
+    {id:"backpack-set", name:"Winged Backpack Cap Set", label:"Accessories", cats:["Accessories","Footwear"], img:window.DAM_IMGS[44],
+     alt:"Black, hot pink, and volt winged backpack, cap, and custom high-top sneakers set",
+     note:"DAM.iNK custom concept set. Backpack, cap, and sneakers.", shoe:true},
+    {id:"rainbow-star-tee", name:"Rainbow Starlight Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[45],
+     alt:"Black tee with a rainbow star portrait and DAM.iNK graffiti",
+     note:"Rainbow light and stars over black."},
+    {id:"rainbow-lighter-tee", name:"Rainbow Lighter Flame Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[46],
+     alt:"Black tee with a rainbow portrait holding a lit lighter",
+     note:"Rainbow shine. Lighter lit."},
+    {id:"arguing-duck-tee", name:"Arguing Duck Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[47],
+     alt:"Black tee with a yellow cartoon duck and Arguing Why I Am Right text",
+     note:"Not arguing. Just explaining."},
+    {id:"big-dreams-tee", name:"Big Dreams Bunny Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[48],
+     alt:"Black tee with a purple Big Dreams bunny graphic",
+     note:"Purple bunny. Big dreams."},
+    {id:"never-underestimate-tee", name:"Never Underestimate Me Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[49],
+     alt:"Black tee with Never Underestimate Me graffiti lettering",
+     note:"Graffiti letters, loud and clear."},
+    {id:"graffiti-lock-tee", name:"Flaming Graffiti Lock Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[50],
+     alt:"Black tee with a green and red graffiti lock face",
+     note:"Green lock face in red flames."},
+    {id:"roar-dragon-tee", name:"Roar Venom Dragon Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[51],
+     alt:"Black tee with a graffiti dragon and Roar Venom Chaos lettering",
+     note:"Graffiti dragon. Roar, venom, chaos."},
+    {id:"drip-heart-tee", name:"Drip Heart & Crown Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[52],
+     alt:"Black tee with green drip graffiti, a pink heart, and a gold crown",
+     note:"Green drip letters. Heart and crown."},
+    {id:"monkey-skull-tee", name:"Drip Monkey Skull Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[53],
+     alt:"Black tee with a green-drip monkey and skull graphic",
+     note:"Green drip monkey. Skull on the chest."},
+    {id:"teal-pop-tee", name:"Teal Pop Red Lips Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[54],
+     alt:"Black tee with a teal pop-art portrait and red lips",
+     note:"Teal pop art. Red lips."},
+    {id:"art-is-life-tee", name:"Art Is Life Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[55],
+     alt:"Black tee with Art Is Life graffiti lettering in pink, blue, and silver",
+     note:"Art is life. Dream beyond limits."},
+    {id:"rise-above-tee", name:"Rise Above Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[56],
+     alt:"Black tee with a blue winged spray can and Rise Above No Limits text",
+     note:"Winged spray can. No limits."},
+    {id:"karma-tee", name:"Karma Collage Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[57],
+     alt:"Black tee with a colorful Karma Boss Hope collage",
+     note:"Full-color collage. Karma, boss, hope."},
+    {id:"drip-character", name:"Hooded Drip Character Top", label:"Tops", cats:["Tops","Tees"], img:window.DAM_IMGS[58],
+     alt:"Black piece with a hooded character under a green and pink drip DAM.iNK logo",
+     note:"Hooded character. Drip logo overhead."},
+    {id:"love-bear-tee", name:"Love Bear & Ghost Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[59],
+     alt:"Black tee with pink and blue Love lettering, a bear, and a ghost",
+     note:"Pink and blue love. Bear and ghost."},
+    {id:"fairy-rose-tee", name:"Fairy & Neon Roses Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[60],
+     alt:"Black tee with a fairy, neon roses, and drip DAM.iNK lettering",
+     note:"Fairy and neon roses. Drip logo below."},
+    {id:"too-cute-tee", name:"Too Cute To Care Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[61],
+     alt:"Black tee with a Too Cute To Care bunny in a hoodie and headphones",
+     note:"Too cute to care. Mood: unavailable."},
+    {id:"unleash-beast-tee", name:"Unleash The Beast Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[62],
+     alt:"Black tee with an Unleash The Beast crocodile graphic",
+     note:"Crocodile in sneakers. Stay wild."},
+    {id:"swag-ant-tee", name:"Swag Ant Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[63],
+     alt:"Black tee with a graffiti ant and Swag lettering",
+     note:"Graffiti ant, head to tail."},
+    {id:"white-tiger-tee", name:"White Tiger Chains Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[64],
+     alt:"Black tee with a white tiger wearing sunglasses",
+     note:"White tiger in shades and chains."},
+    {id:"winged-frog-tee", name:"Crowned Winged Frog Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[65],
+     alt:"Black tee with a winged, crowned frog",
+     note:"Crowned frog with wings."},
+    {id:"penguin-tee", name:"Penguin Cute Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[66],
+     alt:"Black tee with a penguin and You Think I Care, That is Cute text",
+     note:"You think I care. That's cute."},
+    {id:"neon-panda-tee", name:"Neon Panda Drip Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[67],
+     alt:"Black tee with a neon yellow and white panda character over a dripping DAM.iNK logo",
+     note:"Neon yellow panda. Drip logo underneath."},
+    {id:"rainbow-crocodile-tee", name:"Rainbow Crocodile Fists Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[68],
+     alt:"Black tee with a rainbow crocodile character over a rainbow DAM.iNK logo",
+     note:"Rainbow crocodile, fists up."},
+    {id:"freak-cookie-sheet-tee", name:"Freak on the Cookie Sheet Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[69],
+     alt:"Charcoal tee with a gingerbread character on a cookie sheet and I'm a Freak on the Cookie Sheet text",
+     note:"Charcoal tee. Gingerbread on the cookie sheet."},
+    {id:"dollar-eye-skull-tee", name:"Dollar-Eye Skull Charcoal Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[70],
+     alt:"Charcoal tee with a skull, a rainbow dollar-sign eye, and a dripping DAM.iNK logo",
+     note:"Charcoal tee. Dollar sign in the eye."},
+    {id:"love-bears-ghost-tee", name:"Love Bears & Ghost Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[71],
+     alt:"Black tee with pink and blue Love lettering, two bears, dice, and a ghost",
+     note:"Love in pink and blue. Bears and a ghost."},
+    {id:"money-crab-tee", name:"I Like Money Crab Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[72],
+     alt:"Black tee with a crab character holding cash and a diamond, with an I Like Money sign",
+     note:"Money crab. Cash, coins, and a diamond."},
+    {id:"wanna-play-doll-tee", name:"Wanna Play Doll Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[73],
+     alt:"Charcoal tee with a neon horror doll and Wanna Play text over a dripping DAM.iNK logo",
+     note:"Charcoal tee. Wanna play?"},
+    {id:"drip-drop-cat-tee", name:"Drip Drop Rainbow Cat Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[74],
+     alt:"Black tee with a rainbow cat in sunglasses, Drip Drop graffiti, and a dripping DAM.iNK logo",
+     note:"Rainbow cat in shades. Drip, drop."},
+    {id:"masked-roses-tee", name:"Masked Figures & Roses Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[75],
+     alt:"Charcoal tee with pink, blue, and purple masked figures, roses, and DAM.iNK graffiti",
+     note:"Charcoal tee. Masked figures and roses in neon."},
+    {id:"green-astronaut-tee", name:"Green Drift Astronaut Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[76],
+     alt:"Black tee with a green astronaut graphic over dripping DAM.iNK lettering",
+     note:"Black tee. Astronaut drifting in green."},
+    {id:"storybook-reaper-tee", name:"Red-Hooded Storybook Reaper Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[77],
+     alt:"Black tee with a red-hooded reaper over an open storybook and dripping DAM.iNK lettering",
+     note:"Black tee. Red-hooded reaper, storybook open."},
+    {id:"neon-horror-tv-tee", name:"Neon Horror Mask TV Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[78],
+     alt:"Black tee with a neon horror mask bursting through a TV screen over DAM.iNK lettering",
+     note:"Black tee. Neon horror mask through the TV."},
+    {id:"bite-me-poison-apple-tee", name:"Bite Me Poison Apple Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[79],
+     alt:"Charcoal tee with a pink poison apple skull, Bite Me text, and DAM.iNK lettering",
+     note:"Charcoal tee. Poison apple skull. Bite me."},
+    {id:"toxic-skull-dog-tee", name:"Toxic Skull Dog Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[80],
+     alt:"Black tee with green Toxic lettering, a green skull, and a snarling dog over DAM.iNK lettering",
+     note:"Black tee. Toxic green skull and dog."},
+    {id:"lets-get-baked-gingerbread-tee", name:"Let's Get Baked Gingerbread Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[81],
+     alt:"Grey tee with a gingerbread character in a Santa hat and Let's Get Baked text over DAM.iNK lettering",
+     note:"Grey tee. Gingerbread in a Santa hat."},
+    {id:"not-my-problem-collage-tee", name:"Not My Problem Collage Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[82],
+     alt:"Charcoal tee with a colorful Not My Problem collage over DAM.iNK lettering",
+     note:"Charcoal tee. Full-color collage. Not my problem."},
+    {id:"limited-edition-cartoon-collage-tee", name:"Limited Edition Collage Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[83],
+     alt:"Charcoal tee with a Limited Edition cartoon collage, cash, and playing cards over DAM.iNK lettering",
+     note:"Charcoal tee. Cartoon collage, cash, and cards."},
+    {id:"emperor-crowned-can-tee", name:"Emperor Crowned Can Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[84],
+     alt:"Black tee with a crowned can character, rainbow Emperor graffiti, and DAM.iNK lettering",
+     note:"Black tee. Crowned can, rainbow emperor."},
+    {id:"mind-blowing-brain-tee", name:"Mind Blowing Brain Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[85],
+     alt:"Black tee with Mind Blowing lettering over a pink tattooed brain character and DAM.iNK lettering",
+     note:"Black tee. Tattooed brain, mind blowing."},
+    {id:"alien-phone-home-tee", name:"Alien Phone Home Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[86],
+     alt:"Charcoal tee with a long-necked alien reaching toward a glowing fingertip against a starry sky, with DAM.iNK lettering",
+     note:"Charcoal tee. Alien calling home, fingertip lit."},
+    {id:"two-faces-money-tears-tee", name:"Two Faces Money Tears Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[87],
+     alt:"Charcoal tee with two stacked faces, money tears, cash, and DAM.iNK lettering",
+     note:"Charcoal tee. Two faces, money tears."},
+    {id:"makin-money-pink-bear-tee", name:"Makin Money Pink Bear Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[88],
+     alt:"Black tee with pink Makin Money graffiti, a pink bear, stacks of cash, and DAM.iNK lettering",
+     note:"Black tee. Pink bear makin money."},
+    {id:"cat-and-dog-whipped-tee", name:"Cat & Dog Whipped Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[89],
+     alt:"Grey tee with a leather-jacket cat holding a whip beside a seated dog, with DAM.iNK lettering",
+     note:"Grey tee. Cat in charge, dog whipped."},
+    {id:"stars-darkness-tee", name:"Stars Can't Shine Without Darkness Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[90],
+     alt:"Black tee with gold Stars Can't Shine Without Darkness script, a silver star, and DAM.iNK lettering",
+     note:"Black tee. Gold script, silver star."},
+    {id:"scorpio-bad-side-tee", name:"Scorpio Bad Side Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[91],
+     alt:"Grey tee with a tattooed Scorpio portrait over a pale mask face and DAM.iNK lettering",
+     note:"Grey tee. Scorpio — don't bring out the bad side."},
+    {id:"classical-statues-skull-roses-tee", name:"Marble Statues & Roses Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[92],
+     alt:"Black tee with classical statues, a warrior, a skull, red roses, and DAM.iNK lettering",
+     note:"Black tee. Statues, warrior, skull, and roses."},
+    {id:"tattooed-dough-chef-tee", name:"Tattooed Dough Chef Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[93],
+     alt:"Charcoal tee with a tattooed dough chef holding donuts beside attitude lettering and DAM.iNK lettering",
+     note:"Charcoal tee. Tattooed dough chef, all attitude."},
+    {id:"spade-crown-red-lips-tee", name:"Spade Crown Red Lips Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[94],
+     alt:"Charcoal tee with a jeweled spade crown, red lips biting a playing card, and DAM.iNK lettering",
+     note:"Charcoal tee. Spade crown, red lips, queen card."},
+    {id:"tattooed-angel-wings-tee", name:"Tattooed Angel Wings Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[95],
+     alt:"Charcoal tee with a tattooed angel with pink-tipped wings, a halo, red flowers, and DAM.iNK lettering",
+     note:"Charcoal tee. Tattooed angel, wings up."},
+    {id:"player-one-advantage-tee", name:"Player One Advantage Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[96],
+     alt:"Grey tee with a pixel lightning bolt, retro screens, Player One Advantage text, and DAM.iNK lettering",
+     note:"Grey tee. Pixel lightning. Player one advantage."},
+    {id:"celtic-twin-dragon-medallion-tee", name:"Celtic Twin-Dragon Medallion Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[97],
+     alt:"Charcoal tee with a bronze Celtic medallion of two entwined dragons and DAM.iNK lettering",
+     note:"Charcoal tee. Bronze twin dragons in a knotwork medallion."},
+    {id:"artist-collective-star-medallion-tee", name:"Artist Collective Star Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[98],
+     alt:"Charcoal tee with a multicolored eight-point star medallion and Artist Collective lettering",
+     note:"Charcoal tee. Eight-point star medallion."},
+    {id:"purple-winged-tattoo-heels-tee", name:"Purple Wings & Heels Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[99],
+     alt:"Black tee with purple winged tattoo machines over jeweled heels, a money bag, and DAM.iNK Tattoo and Artistry lettering",
+     note:"Black tee. Purple wings, tattoo machines, and heels."},
+    {id:"papermode-brick-wall-wings-tee", name:"Papermode Brick-Wall Wings Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[100],
+     alt:"Grey tee with orange wings and DAM.iNK Papermode graffiti over a brick wall",
+     note:"Grey tee. Brick wall, wings, papermode."},
+    {id:"karma-dragon-tree-tee", name:"Karma Dragon Tree Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[101],
+     alt:"Charcoal tee with a dragon curled around a tree, Karma lettering, a winged figure with scales, and DAM.iNK lettering",
+     note:"Charcoal tee. Dragon, tree, and karma scales."},
+    {id:"angel-warrior-and-demon-tee", name:"Angel Warrior Demon Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[102],
+     alt:"Charcoal tee with a white-winged angel warrior holding swords before a horned demon, with DAM.iNK lettering",
+     note:"Charcoal tee. Angel warrior, demon behind her."},
+    {id:"angel-devil-voodoo-dolls-tee", name:"Angel Devil Voodoo Dolls Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[103],
+     alt:"Charcoal tee with stitched angel and devil voodoo dolls inside a starry oval",
+     note:"Charcoal tee. Angel and devil, stitched up."},
+    {id:"pink-haired-winged-sugar-skulls-tee", name:"Pink-Haired Winged Sugar Skull Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[104],
+     alt:"Black tee with a pink-haired winged woman, red roses, and sugar skulls",
+     note:"Black tee. Pink hair, wings, roses, and sugar skulls."},
+    {id:"candy-land-lollipop-clown-tee", name:"Lollipop Mask Clown Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[105],
+     alt:"Grey tee with a lollipop, a theatre mask, and a clown",
+     note:"Grey tee. Lollipop, mask, and clown."},
+    {id:"crowned-queen-of-hearts-tee", name:"Crowned Queen Red Wings Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[106],
+     alt:"Black tee with a crowned queen of hearts and red wings",
+     note:"Black tee. Crowned queen, red wings, hearts throughout."},
+    {id:"horned-viking-skull-wolf-tee", name:"Horned Viking Wolf Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[107],
+     alt:"Black tee with a horned Viking skull and a wolf",
+     note:"Black tee. Horned Viking skull over a wolf."},
+    {id:"floral-goddess-two-cats-tee", name:"Floral Goddess & Cats Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[108],
+     alt:"Charcoal tee with a floral goddess and two cats",
+     note:"Charcoal tee. Floral goddess with two cats."},
+    {id:"spartan-helmet-cross-rose-tee", name:"Spartan Cross & Rose Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[109],
+     alt:"Grey tee with a Spartan helmet, a cross, and a rose, reading Marked by pain, moved by love, saved by grace",
+     note:"Grey tee. Spartan helmet, cross, and rose. Marked by pain, moved by love, saved by grace."},
+    {id:"protected-blue-angel-wings-tee", name:"Protected Angel Wings Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[110],
+     alt:"Charcoal tee with blue angel wings and Protected lettering",
+     note:"Charcoal tee. Blue angel wings. Protected."},
+    {id:"khmer-pride-providence-tee", name:"Khmer Pride Street Goddess Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[111],
+     alt:"Black Khmer Pride Providence tee with a street goddess and two dragons",
+     note:"Black tee. Khmer Pride street goddess, dragons, Providence."},
+    {id:"wizard-owl-dragon-crystal-tee", name:"Wizard Owl & Dragon Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[112],
+     alt:"Black tee with a wizard, an owl, a dragon, and a crystal in a vertical design",
+     note:"Black tee. Wizard, owl, dragon, and crystal, top to bottom."},
+    {id:"cosmic-sun-gears-tee", name:"Cosmic Sun Gears Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[113],
+     alt:"Black tee with an intricate cosmic sun and gears design",
+     note:"Black tee. Cosmic sun and gears, intricate throughout."},
+    {id:"tattooed-bouncing-tiger-tee", name:"Tattooed Bouncing Tiger Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[114],
+     alt:"Grey tee with a tattooed bouncing tiger and gold script",
+     note:"Grey tee. Tattooed tiger, mid-bounce."},
+    {id:"angel-bat-winged-demon-star-tee", name:"Angel & Bat Demon Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[115],
+     alt:"Black tee with a white-winged angel and a bat-winged demon reaching for a star",
+     note:"Black tee. Angel above, bat-winged demon below, one star between them."},
+    {id:"plug-talk-money-stack-tee", name:"Plug Talk Money Stack Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[116],
+     alt:"Grey tee with Plug Talk lettering over a stack of money",
+     note:"Grey tee. Plug Talk over a money stack."},
+    {id:"burlap-dice-villain-mask-tee", name:"Burlap Villain Dice Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[117],
+     alt:"Black tee with a grinning burlap villain holding dice beside a white mask",
+     note:"Black tee. Burlap villain, dice in hand, mask alongside."},
+    {id:"house-elf-books-owl-crest-tee", name:"Owl & Crest Spellbook Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[118],
+     alt:"Black tee with a spellbook keeper on a stack of books over a white owl and a crest",
+     note:"Black tee. Spellbooks, owl, and crest, top to bottom."},
+    {id:"horned-skeleton-woman-voodoo-tee", name:"Horned Skeleton Voodoo Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[119],
+     alt:"Black tee with a horned skeleton woman, flames, a voodoo doll, and a smoke skull",
+     note:"Black tee. Horned skeleton woman, flames, voodoo doll, smoke skull."},
+    {id:"cartoon-scientist-kid-monsters-tee", name:"Cartoon Scientist & Monsters Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[120],
+     alt:"Grey tee with a cartoon scientist and kid surrounded by monsters",
+     note:"Grey tee. Cartoon scientist, kid, and monsters all around."},
+    {id:"horror-icons-claw-glove-clown-tee", name:"Horror Collage Claw & Masks Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[121],
+     alt:"Black horror icons collage tee with a claw glove, masks, a clown, a puzzle box, and bees",
+     note:"Black tee. Horror collage — claw glove, masks, clown, puzzle box, and bees."},
+    {id:"tattooed-honey-bear-tee", name:"Tattooed Honey Bear Wave Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[122],
+     alt:"Black tee with a tattooed honey bear and gold script",
+     note:"Black tee. Tattooed honey bear, waving."},
+    {id:"denim-shoulder-tattooed-pig-tee", name:"Denim-Shoulder Tattooed Pig Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[123],
+     alt:"Black denim-shoulder tee with a tattooed pig and gold script",
+     note:"Black tee with denim shoulders. Tattooed pig, mid-dance."},
+    {id:"blue-fuzzy-cookie-graffiti-tee", name:"Blue Cookie Graffiti Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[124],
+     alt:"Charcoal tee with a blue fuzzy cookie character over graffiti pleasure lettering",
+     note:"Charcoal tee. Blue fuzzy cookie character, graffiti letters."},
+    {id:"all-over-doodle-collage-tee", name:"All-Over Doodle Skulls Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[125],
+     alt:"Black all-over doodle collage tee with skulls, a heart, a game controller, and pizza",
+     note:"Black tee. Doodles head to hem — skulls, heart, controller, pizza."},
+    {id:"chocolate-bunny-parody-tee", name:"Chocolate Bunny Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[126],
+     alt:"Navy tee with a chocolate bunny graphic in blue lettering",
+     note:"Navy tee. Chocolate bunny, blue letters."},
+    {id:"grey-bear-whiskey-belly-tee", name:"Whiskey Belly Bear Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[127],
+     alt:"Black tee with a grey bear and a whiskey belly badge",
+     note:"Black tee. Grey bear, whiskey on the belly."},
+    {id:"too-high-to-give-a-woof-tee", name:"Too High To Give A Woof Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[128],
+     alt:"Black tee with a shepherd dog and Too High To Give A Woof rainbow lettering",
+     note:"Black tee. Shepherd dog. Too high to give a woof."},
+    {id:"make-me-scream-masked-pin-up-tee", name:"Make Me Scream Pin-Up Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[129],
+     alt:"Black tee with a masked pin-up on a pink heart and Make Me Scream lettering",
+     note:"Black tee. Masked pin-up, pink heart. Make me scream."},
+    {id:"pink-ghoul-scarecrow-taurus-tee", name:"Pink Ghoul Scarecrow Taurus Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[130],
+     alt:"Black tee with a pink ghoul scarecrow and Taurus lettering",
+     note:"Black tee. Pink ghoul scarecrow, Taurus."},
+    {id:"green-soda-iv-blood-type-tee", name:"My Blood Type Soda IV Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[131],
+     alt:"Grey tee with a green soda IV bag reading My Blood Type",
+     note:"Grey tee. Green soda IV bag. My blood type."},
+    {id:"paybacks-money-car-tee", name:"Payback Money & Car Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[132],
+     alt:"Black tee with payback lettering, money, and a car",
+     note:"Black tee. Paybacks, money, and a car."},
+    {id:"yellow-electric-mouse-naked-tee", name:"Electric Mouse Naked Truth Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[133],
+     alt:"Black tee with a yellow electric mouse graphic and bold lettering",
+     note:"Black tee. Yellow electric mouse, bold lettering."},
+    {id:"cartoon-crew-red-circle-doobie-tunes-tee", name:"Cartoon Crew Red Circle Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[134],
+     alt:"Black tee with a cartoon crew inside a red circle and cartoon lettering",
+     note:"Black tee. Whole cartoon crew in a red circle."},
+    {id:"pink-ghoul-puppet-tricycle-virgo-tee", name:"Pink Ghoul Virgo Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[135],
+     alt:"Black tee with a pink ghoul puppet, a tricycle, and Virgo lettering",
+     note:"Black tee. Pink ghoul puppet and tricycle, Virgo."},
+    {id:"rainbow-horror-icons-panel-tee", name:"Rainbow Horror Panel Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[136],
+     alt:"Black tee with a rainbow horror icons panel of masks, a clown, and candles",
+     note:"Black tee. Rainbow horror panel, masks and candles."},
+    {id:"mystery-duo-roll-a-doobie-tee", name:"Mystery Duo Roll-Up Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[137],
+     alt:"Black tee with a mystery duo and roll-up lettering",
+     note:"Black tee. Mystery duo, ready to roll up."},
+    {id:"bear-eagle-feathers-dna-tee", name:"Bear & Eagle DNA Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[138],
+     alt:"Black tee with a bear and an eagle in crossed feathers and Its In My DNA lettering",
+     note:"Black tee. Bear and eagle, crossed feathers. It's in my DNA."},
+    {id:"basketball-duck-blue-lips-collage-tee", name:"Silent Basketball Duck Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[139],
+     alt:"Charcoal collage tee with a basketball duck, blue lips, and silence lettering",
+     note:"Charcoal tee. Basketball duck, blue lips, silence collage."},
+    {id:"clown-heart-hands-loving-you-crime-tee", name:"Clown Heart Hands Crime Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[140],
+     alt:"Black tee with a clown making heart hands and If Loving You Is A Crime lettering",
+     note:"Black tee. Clown heart hands. If loving you is a crime."},
+    {id:"three-bears-eat-your-feelings-tee", name:"Three Bears Eat Your Feelings Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[141],
+     alt:"Grey tee with three bears on a cloud and Eat Your Feelings lettering",
+     note:"Grey tee. Three bears on a cloud. Eat your feelings."},
+    {id:"owl-goddess-runes-seal-tee", name:"Owl Goddess Runes Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[142],
+     alt:"Charcoal tee with an owl over a goddess, runes, and a DAM.iNK seal",
+     note:"Charcoal tee. Owl and goddess, runes, DAM.iNK seal."},
+    {id:"cracked-red-white-lips-hearts-tee", name:"Cracked Lips & Hearts Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[143],
+     alt:"Black tee with cracked red and white lips and small hearts",
+     note:"Black tee. Cracked lips in red and white, hearts scattered."},
+    {id:"horned-demon-woman-spellbook-tee", name:"Horned Demon & Spellbook Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[144],
+     alt:"Black tee with a horned demon woman holding a spellbook and a lollipop over a DAM.iNK bone seal",
+     note:"Black tee. Horned demon woman, spellbook, lollipop, bone seal."},
+    {id:"dark-wonderland-jester-cat-rabbit-tee", name:"Dark Wonderland Jester Cat Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[145],
+     alt:"Black tee with a dark wonderland vertical design of a jester, a grinning cat, a rabbit, clocks, and a girl",
+     note:"Black tee. Dark wonderland, top to bottom — jester, cat, rabbit, clocks."},
+    {id:"red-floral-soda-can-tee", name:"Red Soda Can Roses Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[146],
+     alt:"Black tee with a red soda can framed by pink flowers and gold scrollwork",
+     note:"Black tee. Red soda can in flowers and gold scrollwork."},
+    {id:"zombie-cartoon-sticker-collage-tee", name:"Zombie Sticker Collage Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[147],
+     alt:"Black tee with a zombie cartoon sticker collage of a cupcake, a shark, a unicorn, a banana, and a sneaker",
+     note:"Black tee. Zombie stickers — cupcake, shark, unicorn, banana, sneaker."},
+    {id:"cracked-cherubs-no-evil-tee", name:"Cracked Cherubs No Evil Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[148],
+     alt:"Black tee with cracked cherubs covering ears, mouth, and eyes over skulls and flowers",
+     note:"Black tee. Cracked cherubs, skulls, and flowers. Hear, speak, see no evil."},
+    {id:"graffiti-cartoon-mashup-wall-tee", name:"Graffiti Cartoon Wall Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[149],
+     alt:"Grey tee with a graffiti cartoon mashup wall",
+     note:"Grey tee. Graffiti cartoon mashup, wall to wall."},
+    {id:"video-game-kingdom-crew-tee", name:"Video-Game Kingdom Question Block Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[150],
+     alt:"Black tee with a video-game kingdom crew gathered around a question block",
+     note:"Black tee. Video-game kingdom crew, question block center."},
+    {id:"always-hustling-cartoon-crew-rose-tee", name:"Always Hustling Rose Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[151],
+     alt:"Black tee with an Always Hustling cartoon crew and a red rose",
+     note:"Black tee. Always hustling crew, red rose."},
+    {id:"sugar-skull-woman-shushing-tee", name:"Sugar-Skull Woman Shushing Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[152],
+     alt:"Grey tee with a sugar-skull woman holding a finger to her lips",
+     note:"Grey tee. Sugar-skull woman, finger to her lips."},
+    {id:"top-hat-money-man-stay-paid-tee", name:"Top-Hat Stay Paid Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[153],
+     alt:"Grey tee with a top-hat money man carrying a money bag over Stay Paid script",
+     note:"Grey tee. Top-hat money man, money bag in hand. Stay paid."},
+    {id:"blue-bandana-loyalty-eyes-tee", name:"Blue Bandana Loyalty Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[154],
+     alt:"Grey tee with eyes over a blue bandana and Loyalty script",
+     note:"Grey tee. Eyes over a blue bandana. Loyalty."},
+    {id:"winged-valkyrie-white-horse-tee", name:"Winged Valkyrie Horse Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[155],
+     alt:"Black tee with a winged valkyrie riding a white horse inside a knotwork circle",
+     note:"Black tee. Winged valkyrie on a white horse."},
+    {id:"green-masked-man-red-hat-cigar-tee", name:"Green Masked Cigar & Whiskey Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[156],
+     alt:"Black tee with a green masked man in a red hat holding a cigar and a whiskey glass",
+     note:"Black tee. Green masked man, red hat, cigar, and whiskey."},
+    {id:"cat-mouse-kid-hustle-shorts-tee", name:"Cat & Mouse Hustle Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[157],
+     alt:"Black tee with a cat, a mouse, and a kid under Hustle and Eat My Shorts graffiti",
+     note:"Black tee. Cat, mouse, and kid. Hustle — eat my shorts."},
+    {id:"egyptian-queen-mummy-scarabs-tee", name:"Scarab Queen Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[158],
+     alt:"Black tee with an Egyptian queen in mummy wraps with scarabs and hieroglyphs",
+     note:"Black tee. Egyptian queen, mummy wraps, scarabs."},
+    {id:"tiger-headdress-woman-tee", name:"Tiger Headdress Woman Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[159],
+     alt:"Black tee with a woman wearing a tiger headdress with feathers",
+     note:"Black tee. Woman in a tiger headdress, feathers down the sides."},
+    {id:"split-crowned-queen-skull-tee", name:"Split Queen Skull Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[160],
+     alt:"Black tee with a face split between a crowned queen and a skull",
+     note:"Black tee. Half crowned queen, half skull."},
+    {id:"bucket-hat-kid-shushing-kanji-tee", name:"Bucket-Hat Kanji Shush Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[161],
+     alt:"Black tee with a bucket-hat kid holding a finger to his lips beside kanji",
+     note:"Black tee. Bucket-hat kid, finger to his lips, kanji alongside."},
+    {id:"live-by-sun-love-by-moon-tee", name:"Live By The Sun Triple Moon Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[162],
+     alt:"Black tee with a triple moon sun design and Live By the Sun, Love By the Moon lettering",
+     note:"Black tee. Triple moon and sun. Live by the sun, love by the moon."},
+    {id:"blonde-bunny-cigar-gold-chain-tee", name:"Blonde Bunny Gold Chain Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[163],
+     alt:"Black tee with a blonde bunny holding a cigar and a money bag, wearing a gold chain",
+     note:"Black tee. Blonde bunny, cigar, gold chain, money bag."},
+    {id:"optimize-challenge-las-vegas-badge-tee", name:"Las Vegas 1994 Badge Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[164],
+     alt:"Black tee with a white Las Vegas Nevada Est 1994 badge",
+     note:"Black tee. White badge — Las Vegas, Nevada, est. 1994."},
+    {id:"skeleton-cupid-valentines-tee", name:"Skeleton Cupid Valentine Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[165],
+     alt:"Black tee with a skeleton cupid and a flaming arrow over Happy Valentine's Day lettering",
+     note:"Black tee. Skeleton cupid, flaming arrow. Happy Valentine's Day."},
+    {id:"motherhood-hourglass-children-roses-tee", name:"Motherhood Hourglass Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[166],
+     alt:"Charcoal tee with a Motherhood hourglass holding children above and roses around",
+     note:"Charcoal tee. Motherhood hourglass, children, and roses."},
+    {id:"green-purple-swirl-portrait-tee", name:"Venom Swirl Portrait Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[167],
+     alt:"Black tee with a green and purple swirl portrait of a woman with a hoop earring",
+     note:"Black tee. Green and purple swirl portrait, hoop earring."},
+    {id:"stitched-winged-bunny-reaper-tee", name:"Stitched Bunny Reaper Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[168],
+     alt:"Black tee with a stitched winged bunny reaper holding a scythe, with a heart eye",
+     note:"Black tee. Stitched winged bunny reaper, scythe, heart eye."},
+    {id:"lowrider-doberman-sunglasses-woman-tee", name:"Street Doberman Lowrider Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[169],
+     alt:"Black tee with a white lowrider, a doberman, and a woman in sunglasses in street-game style",
+     note:"Black tee. White lowrider, doberman, sunglasses woman."},
+    {id:"woman-chain-link-fence-tear-tee", name:"Behind The Fence Tear Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[170],
+     alt:"Black tee with a woman behind a chain-link fence with a tear on her cheek",
+     note:"Black tee. Woman behind chain-link, tear falling."},
+    {id:"viking-woman-wolf-longship-tee", name:"Raven Longship Viking Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[171],
+     alt:"Black tee with a viking woman, a wolf, a longship, and chains",
+     note:"Black tee. Viking woman, wolf, longship, and chains."},
+    {id:"sugar-skull-maria-coffee-tee", name:"Maria Sugar-Skull Coffee Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[172],
+     alt:"Black tee with a sugar-skull Maria holding a cup of coffee",
+     note:"Black tee. Sugar-skull Maria, coffee in hand."},
+    {id:"hali-portrait-neck-tattoo-tee", name:"HALI Queen Card Portrait Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[173],
+     alt:"Black tee with a HALI portrait, a DAM.iNK neck tattoo, stars, brass knuckles, and a queen card",
+     note:"Black tee. HALI portrait, DAM.iNK on the neck, stars and a queen card."},
+    {id:"bronze-hali-valkyries-relief-tee", name:"Bronze HALI Valkyries Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[174],
+     alt:"Charcoal tee with a bronze HALI valkyries relief panel",
+     note:"Charcoal tee. Bronze HALI valkyries in relief."},
+    {id:"dripping-heart-eye-tee", name:"Dripping Heart Eye Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[175],
+     alt:"Black tee with a dripping eye with a heart pupil over DAM.iNK lettering",
+     note:"Black tee. Dripping eye, heart in the center."},
+    {id:"white-haired-13-jersey-skull-glove-tee", name:"Lucky 13 Skull Pin-Up Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[176],
+     alt:"Black tee with a white-haired pin-up in a 13 jersey with a skull glove",
+     note:"Black tee. White hair, 13 jersey, skull glove."},
+    {id:"death-angel-chained-wings-skulls-tee", name:"Death $ Angel Chained Wings Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[177],
+     alt:"Black tee with Death $ Angel lettering over a chained angel with wings and skulls",
+     note:"Black tee. Death $ Angel — chained wings, skulls either side."},
+    {id:"salvic-art-work-circular-seal-tee", name:"Salvic Art Work Seal Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[178],
+     alt:"Grey tee with a DAM.iNK Salvic Art Work circular seal, Est. 2023",
+     note:"Grey tee. Circular seal. Salvic Art Work, Est. 2023."},
+    {id:"cracked-mask-dagger-roses-lotus-tee", name:"Cracked Mask & Dagger Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[179],
+     alt:"Black tee with a cracked mask, a dagger, roses, and a lotus",
+     note:"Black tee. Cracked mask and dagger, roses and lotus below."},
+    {id:"death-angel-ink-creations-scorpion-tee", name:"Death $ Angel Scorpion Banner Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[180],
+     alt:"Black tee with a DAM.iNK Death $ Angel Ink Creations scorpion banner",
+     note:"Black tee. Death $ Angel Ink Creations, scorpion banner, Est. 2023."},
+    {id:"white-line-art-rose-spider-woman-tee", name:"Rose & Spider Line-Art Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[181],
+     alt:"Black tee with a white line-art woman holding a rose, with a spider on her cheek",
+     note:"Black tee. White line art — rose in hand, spider on her cheek."},
+    {id:"cream-folk-art-hali-framed-tee", name:"Cream Folk-Art HALI Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[182],
+     alt:"Cream tee with a folk-art HALI DAM.iNK design in a carved frame",
+     note:"Cream tee. Folk-art HALI in a carved frame."},
+    {id:"hooded-rose-reaper-damink-banner-tee", name:"Hooded Rose Reaper Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[183],
+     alt:"Black tee with a hooded reaper whose face is a rose, over books and roses with a DAM.ink banner",
+     note:"Black tee. Hooded rose reaper over books, DAM.ink banner below."},
+    {id:"braided-tattoo-woman-all-over-tee", name:"Braided Tattoo All-Over Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[184],
+     alt:"Black all-over tee with a braided tattooed woman resting her face on her hands",
+     note:"Black all-over tee. Braided tattoo woman, full-front print."},
+    {id:"blonde-tattoo-woman-damink-all-over-tee", name:"Blonde Tattoo All-Over Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[185],
+     alt:"Black all-over tee with a blonde tattooed woman and DAM.iNK lettering",
+     note:"Black all-over tee. Blonde tattoo woman with DAM.iNK across the front."},
+    {id:"vampire-bat-wing-woman-tee", name:"Vampire Bat-Wing Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[186],
+     alt:"Black tee with a black-and-white fanged vampire woman with bat wings and tattoos",
+     note:"Black tee. Fanged bat-wing woman in black and white."},
+    {id:"damink-creative-studio-london-est-2023-seal-tee", name:"DAM.iNK Creative Studio Seal Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[187],
+     alt:"Grey tee with a white circular DAM.iNK Creative Studio London UK Est 2023 seal",
+     note:"Grey tee. Circular studio seal — London, UK, Est. 2023."},
+    {id:"red-winged-cross-tattoo-woman-tee", name:"Red-Winged Cross Tattoo Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[188],
+     alt:"Grey tee with a red-winged tattooed woman with crosses and a DAM.iNK Tattoo Collective seal",
+     note:"Grey tee. Red wings, crosses, and the Tattoo Collective seal."},
+    {id:"white-haired-death-queen-comic-cover-tee", name:"Death Queen Comic Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[189],
+     alt:"Grey tee with a white-haired death queen and warriors in a comic-cover design",
+     note:"Grey tee. White-haired death queen, comic-cover style."},
+    {id:"red-haired-armored-swordswoman-flowers-tee", name:"Swordswoman In Bloom Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[190],
+     alt:"Grey tee with a red-haired woman in ornate armor holding a sword among flowers",
+     note:"Grey tee. Armored swordswoman framed by flowers."},
+    {id:"forest-archer-woman-tee", name:"Forest Archer Woman Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[191],
+     alt:"Black tee with a brown-haired archer woman drawing a bow in green forest smoke",
+     note:"Black tee. Forest archer drawing her bow."},
+    {id:"white-haired-death-queen-skull-horse-tee", name:"Death Queen Skull Horse Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[192],
+     alt:"Grey tee with a white-haired death queen on a white horse with a skull shield",
+     note:"Grey tee. Death queen riding over skulls and fire."},
+    {id:"red-zodiac-death-queen-throne-tee", name:"Red Zodiac Death Queen Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[193],
+     alt:"Grey tee with a white-haired death queen in red armor on a throne inside a zodiac ring",
+     note:"Grey tee. Red-armored queen under the zodiac ring."},
+    {id:"white-haired-sea-queen-seahorse-dragon-tee", name:"Sea Queen Seahorse Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[194],
+     alt:"Grey tee with a white-haired sea queen riding a golden seahorse dragon underwater",
+     note:"Grey tee. Sea queen on a golden seahorse dragon."},
+    {id:"green-armored-witch-gargoyle-throne-tee", name:"Gargoyle Throne Witch Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[195],
+     alt:"Black tee with a woman in green living armor standing on a gargoyle throne between flames",
+     note:"Black tee. Green armor, gargoyle throne, twin flames."},
+    {id:"blue-armored-death-queen-sword-tee", name:"Blue Death Queen Sword Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[196],
+     alt:"Grey tee with a white-haired death queen in blue armor holding a sword",
+     note:"Grey tee. Blue armor and a long sword."},
+    {id:"hali-gargoyle-woman-wax-seal-tee", name:"Hali Gargoyle Seal Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[197],
+     alt:"Grey tee with a red-haired stone gargoyle woman crouching on a ledge beside a Hali wax seal",
+     note:"Grey tee. Stone gargoyle woman with the Hali wax seal."},
+    {id:"damink-salvic-angel-demon-heart-halo-tee", name:"Salvic Angel Demon Heart Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[198],
+     alt:"Black tee with a split angel and demon heart with wings, horns, and a halo",
+     note:"Black tee. Angel-demon heart under a halo, Salvic art work."},
+    {id:"get-rich-eye-pyramid-collage-tee", name:"Eye Pyramid Reaper Collage Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[199],
+     alt:"Black tee with a red collage of an eye in a pyramid, a reaper, a broken heart, and bold money lettering",
+     note:"Black tee. Red eye-pyramid collage with a reaper."},
+    {id:"hali-barbarian-woman-armor-axe-tee", name:"HALI Barbarian Axe Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[200],
+     alt:"Grey all-over tee with a curly-haired barbarian woman in rune armor with an axe and HALI lettering",
+     note:"Grey all-over tee. Barbarian armor, axe, and runes."},
+    {id:"flaming-wizard-damink-seal-tee", name:"Flaming Wizard Seal Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[201],
+     alt:"Grey tee with a hooded flaming wizard pointing forward beside a DAM.iNK seal",
+     note:"Grey tee. Flaming wizard with the DAM.iNK seal."},
+    {id:"green-angel-white-wolf-damink-tee", name:"Green Angel White Wolf Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[202],
+     alt:"Grey tee with a blonde angel in green and gold beside a white wolf, with a DAM.iNK stamp",
+     note:"Grey tee. Green-and-gold angel with her white wolf."},
+    {id:"hali-steampunk-clockwork-angel-tee", name:"HALI Clockwork Angel Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[203],
+     alt:"Grey tee with a blonde steampunk angel with clockwork gears, metal wings, and HALI on her arm",
+     note:"Grey tee. Clockwork angel in gears and corset."},
+    {id:"blue-horned-winged-woman-red-water-tee", name:"Horned Winged Red Water Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[204],
+     alt:"Grey tee with a blue horned winged woman rising from red water under gothic lettering",
+     note:"Grey tee. Horned winged woman in red water."},
+    {id:"such-is-life-praying-hands-tee", name:"Such Is Life Praying Hands Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[205],
+     alt:"Black tee with praying hands, skulls, playing cards, dice, roses, and a Such is Life banner",
+     note:"Black tee. Praying hands over skulls, cards, and dice."},
+    {id:"life-is-a-game-puppet-chess-money-tee", name:"Life Is A Game Puppet Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[206],
+     alt:"Slate tee with a back graphic of a puppet on strings, chess pieces, dice, money, and Life Is A Game lettering",
+     note:"Slate tee, back graphic. Puppet, chess, and money."},
+    {id:"angel-demon-struggle-damink-tee", name:"Angel Demon Struggle Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[207],
+     alt:"Grey tee with a winged angel and a red demon facing off over flames with a Struggle banner",
+     note:"Grey tee. Angel and demon locked in the struggle."},
+    {id:"purple-skull-cap-high-tops-handbag-set", name:"Purple Skull Cap High-Top Set", label:"Footwear", cats:["Footwear","Accessories"], img:window.DAM_IMGS[208],
+     alt:"Purple skull cap with metallic purple custom high-top sneakers and a black DAM.iNK handbag",
+     note:"DAM.iNK custom concept set. Skull cap, metallic high-tops, and handbag.", shoe:true},
+    {id:"neon-psychedelic-mesh-top-spiked-skirt-set", name:"Neon Mesh & Spiked Skirt Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[209],
+     alt:"Neon psychedelic mesh top and purple spiked skirt set on a clear mannequin",
+     note:"Mesh top and purple spiked skirt, neon patches throughout."},
+    {id:"time-traps-freedom-found-bomber-outfit-set", name:"Time Traps Bomber Outfit Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[210],
+     alt:"Grey bomber jacket outfit flat lay with jeans, boots, a bag, and a Time Traps and Freedom Found sign",
+     note:"Bomber jacket outfit with jeans and boots, flat lay."},
+    {id:"beautiful-saint-bites-hooded-zip-shorts-set", name:"Beautiful Saint Bites Shorts Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[211],
+     alt:"Yellow hooded zip top and shorts set covered in tattoo art with Beautiful Saint Bites lettering",
+     note:"Yellow hooded zip top and shorts, tattoo print throughout."},
+    {id:"white-haired-purple-winged-slavic-art-tee", name:"Purple Wings Slavic Art Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[212],
+     alt:"Tee with a white-haired tattooed woman with purple wings over a Dam ink Slavic Art banner",
+     note:"Purple wings, full tattoo work, Slavic Art banner."},
+    {id:"graffiti-heartbroken-cracked-heart-tee", name:"Heartbroken Cracked Heart Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[213],
+     alt:"Grey folded tee with a cracked red heart and blue Heartbroken graffiti lettering on a brick wall",
+     note:"Grey tee. Cracked heart, Heartbroken graffiti."},
+    {id:"save-a-fuse-electrician-humor-tee", name:"Save A Fuse Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[214],
+     alt:"Grey folded tee with a yellow fuse and Save A Fuse electrician humor lettering",
+     note:"Grey tee. Save A Fuse, DAM.iNK humor."},
+    {id:"brick-figure-reaper-woman-scythe-tee", name:"Brick Reaper Red Skull Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[215],
+     alt:"Grey folded tee with a brick-figure reaper woman holding a scythe and a red skull over DAM.iNK lettering",
+     note:"Grey tee. Brick-figure reaper with scythe and red skull."},
+    {id:"normal-is-boring-grinning-cat-tee", name:"Normal Is Boring Grinning Cat Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[216],
+     alt:"Grey folded tee with a wide-grinning black and white cat on a stage and Normal Is Boring lettering",
+     note:"Grey tee. Grinning stage cat, upgraded to crazy."},
+    {id:"sunglasses-pigeon-coffee-bird-tee", name:"Sunglasses Pigeon Coffee Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[217],
+     alt:"Grey folded tee with a pigeon in purple sunglasses beside a coffee cup and if I was a bird lettering",
+     note:"Grey tee. Sunglasses pigeon with her coffee."},
+    {id:"owl-banner-resist-feelings-tee", name:"Owl Banner Resist Feelings Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[218],
+     alt:"Grey folded tee with an owl between banners reading when we resist our feelings, we hurt the ones we love",
+     note:"Grey tee. Owl and banner lettering."},
+    {id:"dollar-winged-angel-kneeling-knight-tee", name:"Dollar-Winged Kneeling Knight Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[219],
+     alt:"Grey folded tee with a winged angel with dollar signs in her feathers over a kneeling hooded knight",
+     note:"Grey tee. Dollar-winged angel over the kneeling knight."},
+    {id:"braided-hali-dragon-wing-portrait-tee", name:"Braided Hali Dragon-Wing Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[220],
+     alt:"Grey folded tee with a braided Hali portrait with dragon wings in an ornate oval frame",
+     note:"Grey tee. Braided Hali with dragon wings."},
+    {id:"silver-haired-tattoo-woman-attitude-collage-tee", name:"Silver-Haired Attitude Collage Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[221],
+     alt:"Grey folded tee with a silver-haired tattooed woman surrounded by attitude lettering and DAM.iNK logos",
+     note:"Grey tee. Silver hair, rose tattoos, attitude collage."},
+    {id:"thorn-heart-roses-names-damink-tee", name:"Thorn Heart Family Names Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[222],
+     alt:"Grey folded tee with a red thorn-wrapped heart, roses, and Arianna Aaliyah Azriah and Rito lettering",
+     note:"Grey tee. Thorn heart and roses with the names in gold."},
+    {id:"rose-glass-dome-beauty-beast-tee", name:"Rose Under Glass Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[223],
+     alt:"Grey folded tee with a red rose in a glass dome and I'll be the beauty if u be my beast lettering",
+     note:"Grey tee. Rose under glass, beauty and beast."},
+    {id:"sacred-heart-lowrider-roses-chicano-soul-tee", name:"Sacred Heart Lowrider Soul Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[224],
+     alt:"Grey folded tee with a sacred heart, lowrider, roses, and a Chicano soul forever bold banner",
+     note:"Grey tee. Sacred heart over the lowrider, roses either side."},
+    {id:"big-eared-monster-cute-creature-crate-tee", name:"Monster In The Crate Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[225],
+     alt:"Grey folded tee with a fanged big-eared monster over a cute big-eared creature in a wooden crate",
+     note:"Grey tee. Monster above, cute creature in the crate."},
+    {id:"teal-damink-collage-aces-giraffe-tee", name:"Teal Aces 11:11 Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[226],
+     alt:"Teal collage tee with aces, a giraffe in sunglasses, 11:11, and I'm Just A Girl lettering around DAM.iNK",
+     note:"Teal collage tee. Aces, giraffe, and 11:11."},
+    {id:"hourglass-swallows-learn-to-live-again-tee", name:"Hourglass Swallows Live Again Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[227],
+     alt:"Grey folded tee with swallows inside an hourglass and Learn To Live Again Beautiful And Dangerous lettering",
+     note:"Grey tee. Swallows in the hourglass."},
+    {id:"winged-skull-hourglass-damink-seal-tee", name:"Winged Skull Hourglass Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[228],
+     alt:"Grey folded tee with a winged hourglass holding a skull, beside a circular DAM.iNK seal",
+     note:"Grey tee. Winged skull hourglass with the seal."},
+    {id:"crowned-hali-lollipop-money-trust-no-one-tee", name:"Crowned HALI Trust No One Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[229],
+     alt:"Grey folded tee with a crowned HALI woman holding a lollipop and money over Trust No One lettering",
+     note:"Grey tee. Crowned HALI, lollipop, and money."},
+    {id:"split-face-truth-deceit-tee", name:"Split Face Truth Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[230],
+     alt:"Grey folded tee with a face split between a calm Truth half and a scarred Deceit half",
+     note:"Grey tee. Truth on one side, deceit on the other."},
+    {id:"crowned-angel-death-black-tears-tee", name:"Black Tears Crowned Angel Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[231],
+     alt:"Grey folded tee with a crowned blonde angel with black tears over Angel Death lettering",
+     note:"Grey tee. Crowned angel, black tears."},
+    {id:"hali-pink-tracksuit-angel-sunglasses-tee", name:"HALI Pink Tracksuit Angel Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[232],
+     alt:"Grey tee with a tattooed HALI angel in a pink tracksuit and sunglasses with white wings",
+     note:"Grey tee. HALI angel in pink tracksuit and shades."},
+    {id:"hooded-reaper-authentic-artwork-times-up-tee", name:"Hooded Reaper Time's Up Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[233],
+     alt:"Grey folded tee with a hooded reaper over an hourglass and DAM.iNK Authentic Artwork Time's Up lettering",
+     note:"Grey tee. Hooded reaper, hourglass, Time's Up."},
+    {id:"top-hat-cards-rose-mad-here-tee", name:"We're All Mad Here Top Hat Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[234],
+     alt:"Grey folded tee with a tall top hat, playing cards, a rose, and a We're All Mad Here banner",
+     note:"Grey tee. Top hat, cards, and rose."},
+    {id:"tattoo-hand-purple-heart-hold-my-hand-tee", name:"Tattoo Hand Hold My Hand Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[235],
+     alt:"Grey folded tee with a tattooed hand holding a purple heart over Hold My Hand And Never Let It Go lettering",
+     note:"Grey tee. Tattooed hand, purple heart."},
+    {id:"green-potion-bottle-stay-high-on-life-tee", name:"Stay High On Life Potion Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[236],
+     alt:"Grey folded tee with a glowing green potion bottle wrapped in vines over Stay High On Life lettering",
+     note:"Grey tee. Green potion bottle in the vines."},
+    {id:"crying-eye-child-pain-strength-tee", name:"Crying Eye Keep Pushing Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[237],
+     alt:"Black folded tee with a crying eye over a child and Let That Pain Be Ur Strength To Keep Pushing lettering",
+     note:"Black tee. Crying eye over the child."},
+    {id:"purple-bunny-banana-unicorn-limited-edition-tee", name:"Purple Bunny Unicorn Graffiti Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[238],
+     alt:"Grey folded tee with a purple bunny, banana characters, and a pink unicorn in a Limited Edition graffiti collage",
+     note:"Grey tee. Purple bunny graffiti collage."},
+    {id:"death-angel-clown-woman-cherub-tee", name:"Death Angel Clown Cherub Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[239],
+     alt:"Grey folded tee with a clown-painted woman and a cherub between Death and Angel lettering",
+     note:"Grey tee. Clown woman and cherub."},
+    {id:"face-tattoo-death-angel-portrait-tee", name:"Death $ Angel Face-Tattoo Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[240],
+     alt:"Grey folded tee with a woman's portrait covered in face tattoos including Death $ Angel lettering",
+     note:"Grey tee. Death $ Angel face-tattoo portrait."},
+    {id:"jester-woman-crowned-skull-taste-my-venom-tee", name:"Jester Woman Taste My Venom Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[241],
+     alt:"Grey folded tee with a fanged jester woman holding a crowned skull over Taste My Venom lettering",
+     note:"Grey tee. Jester woman and crowned skull."},
+    {id:"vertical-queen-graffiti-lotus-tee", name:"Queen Lotus Beautiful But Dangerous Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[242],
+     alt:"Grey folded tee with vertical Queen graffiti, a lotus, and a Beautiful But Dangerous banner",
+     note:"Grey tee. Queen graffiti with lotus."},
+    {id:"hooded-woman-rose-diamond-thorns-22-tee", name:"Hooded Rose 22 Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[243],
+     alt:"Grey folded tee with a hooded green-eyed woman holding a rose over a diamond, thorns, and 22",
+     note:"Grey tee. Hooded woman, rose, and diamond."},
+    {id:"dripping-graffiti-karma-tee", name:"Dripping Graffiti Karma Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[244],
+     alt:"Grey folded tee with dripping purple and teal Karma graffiti lettering",
+     note:"Grey tee. Dripping Karma graffiti."},
+    {id:"bandana-woman-cards-dice-play-my-cards-tee", name:"Bandana Woman Play My Cards Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[245],
+     alt:"Grey folded tee with a bandana-masked woman, playing cards, dice, and I'd Like To See U Play My Cards lettering",
+     note:"Grey tee. Bandana woman with cards and dice."},
+    {id:"cracked-clock-gears-time-always-tee", name:"Cracked Clock Appreciate People Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[246],
+     alt:"Grey folded tee with a cracked clock and gears between Time Always and Appreciate People lettering",
+     note:"Grey tee. Cracked clock and gears."},
+    {id:"hooded-skeleton-street-death-angel-crowned-heart-tee", name:"Hooded Skeleton Crowned Heart Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[247],
+     alt:"Grey folded tee with a hooded skeleton in streetwear beside a crowned heart and Death Angel lettering",
+     note:"Grey tee. Hooded skeleton and crowned heart."},
+    {id:"braided-woman-cross-beautiful-but-dangerous-tee", name:"Braided Cross Dangerous Portrait Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[248],
+     alt:"Grey folded tee with a braided woman wearing a cross over Beautiful But Dangerous lettering",
+     note:"Grey tee. Braided portrait, beautiful but dangerous."},
+    {id:"devil-dice-crying-dice-try-to-play-mee-tee", name:"Devil Dice Try To Play Me Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[249],
+     alt:"Grey folded tee with a horned red devil die over a crying white die and Try To Play Mee lettering",
+     note:"Grey tee. Devil die over crying die."},
+    {id:"loco-love-bunny-couple-hearts-tee", name:"Loco Love Bunny Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[250],
+     alt:"Black folded tee with a bunny couple with heart eyes under Loco Love lettering",
+     note:"Black tee. Bunny couple, hearts everywhere."},
+    {id:"gold-chain-diamond-street-graffiti-dice-tee", name:"Gold Chain Street Dice Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[251],
+     alt:"Grey folded tee with a gold chain and diamond over Street graffiti, dice, and a DAM.iNK spray can",
+     note:"Grey tee. Gold chain, diamond, Street graffiti."},
+    {id:"winged-anatomical-heart-death-angel-banner-tee", name:"Winged Heart Death Angel Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[252],
+     alt:"Grey folded tee with a winged anatomical heart between Death and Angel banners",
+     note:"Grey tee. Winged heart between the banners."},
+    {id:"doberman-money-diamonds-try-me-tee", name:"Doberman Diamonds Try Me Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[253],
+     alt:"Grey folded tee with a doberman amid falling money and diamonds over Try Me lettering",
+     note:"Grey tee. Doberman under money and diamonds."},
+    {id:"cherubs-money-respect-clouds-tee", name:"Cherubs In The Clouds Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[254],
+     alt:"Grey folded tee with cherubs in clouds holding money and a Money Respect banner",
+     note:"Grey tee. Cherubs in the clouds."},
+    {id:"yellow-hooded-zip-shorts-stitched-bunny-reaper-set", name:"Yellow Bunny Reaper Shorts Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[255],
+     alt:"Yellow hooded zip top and shorts set with a stitched winged bunny reaper graphic",
+     note:"Yellow hooded zip top and shorts, bunny reaper throughout."},
+    {id:"yellow-hooded-zip-shorts-burlap-bogeyman-beautiful-set", name:"Yellow Bogeyman Beautiful Shorts Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[256],
+     alt:"Yellow hooded zip top and shorts set with a burlap bogeyman face and Beautiful lettering",
+     note:"Yellow hooded zip top and shorts, bogeyman grin."},
+    {id:"red-dripping-dollar-eye-smiley-damink-tee", name:"Dollar-Eye Smiley Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[257],
+     alt:"Grey folded tee with a red dripping smiley face with dollar-sign eyes over DAM.iNK lettering",
+     note:"Grey tee. Dripping dollar-eye smiley."},
+    {id:"three-faces-catch-22-tee", name:"Three Faces Catch 22 Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[258],
+     alt:"Black folded tee with three stacked women's faces under Catch 22 lettering",
+     note:"Black tee. Three faces, Catch 22."},
+    {id:"graffiti-skulls-spray-cans-damink-tee", name:"Skulls & Spray Cans Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[259],
+     alt:"Grey folded tee with graffiti skulls and spray cans over DAM.iNK lettering",
+     note:"Grey tee. Graffiti skulls and spray cans."},
+    {id:"show-no-love-feel-no-pain-red-devil-damink-tee", name:"Show No Love Red Devil Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[260],
+     alt:"Black folded tee with Show no love, Feel no pain script, green leaves and a red devil with a pitchfork over DAM.ink lettering",
+     note:"Black tee. Red devil, no love no pain."},
+    {id:"skull-hood-woman-death-my-middle-name-tee", name:"Skull-Hood Middle Name Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[261],
+     alt:"Grey folded tee with a woman in a purple skull hood over Death$ My Middle Name lettering",
+     note:"Grey tee. Skull hood, middle name warning."},
+    {id:"white-haired-clown-tear-call-me-a-cry-bby-hali-love-tee", name:"Cry Bby HALI Love Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[262],
+     alt:"Grey folded tee with a white-haired clown-tear portrait, HALI and Love graffiti lettering",
+     note:"Grey tee. Cry Bby clown tear, HALI Love."},
+    {id:"clown-collage-lighter-wana-jump-on-the-train-tee", name:"Clown Collage Gold Lighter Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[263],
+     alt:"Black folded tee with a clown-face collage and gold lighter over bold train lettering",
+     note:"Black tee. Clown collage, gold lighter."},
+    {id:"diamond-clown-woman-lighter-steal-ur-diamond-tee", name:"Diamond Clown Steal Ur Diamond Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[264],
+     alt:"Grey folded tee with a clown-makeup woman, lighter and scattered diamonds over I'll Steal Ur Diamond lettering",
+     note:"Grey tee. Diamonds, lighter, clown grin."},
+    {id:"red-haired-lollipop-no-sucker-dont-play-me-tee", name:"Red Lollipop No Sucker Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[265],
+     alt:"Black folded tee with a red-haired clown-tear woman holding a heart lollipop under I ant no sucker so don't play me lettering",
+     note:"Black tee. Heart lollipop, no sucker."},
+    {id:"beanie-money-never-hate-on-a-player-tee", name:"Never Hate On A Player Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[266],
+     alt:"Black tee with a laughing green-beanie woman holding cash under Never Hate On A Player lettering",
+     note:"Black tee. Beanie, cash, player grin."},
+    {id:"three-faces-money-blindfold-bandana-damink-tee", name:"Three Faces Money Blindfold Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[267],
+     alt:"Black folded tee with three women's faces, a money blindfold and a bandana over DAM.iNK lettering",
+     note:"Black tee. Three faces, money blindfold."},
+    {id:"winged-rose-a-monogram-death-angel-tee", name:"Winged A Death$ Angel$ Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[268],
+     alt:"Black folded tee with a winged red A monogram and rose over Death$ Angel$ lettering",
+     note:"Black tee. Winged A, rose, Death$ Angel$."},
+    {id:"clown-face-woman-hand-tattoo-damink-tee", name:"Clown Face Tattoo Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[269],
+     alt:"Black folded tee with a clown-face woman and tattooed hand over DAM.iNK lettering",
+     note:"Black tee. Clown face, hand tattoo."},
+    {id:"crying-woman-cherub-never-die-damink-tee", name:"Crying Cherub Never Die Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[270],
+     alt:"Black folded tee with a crying woman, a cherub and Never Die script over DAM.iNK lettering",
+     note:"Black tee. Crying woman, cherub, Never Die."},
+    {id:"red-haired-spray-can-dollars-damink-22-tee", name:"Spray Can 22 Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[271],
+     alt:"Grey folded tee with a red-haired woman holding a spray can among dollar signs over DAM.iNK 22 lettering",
+     note:"Grey tee. Spray can, dollar signs, 22."},
+    {id:"money-tree-root-of-all-evil-tee", name:"Money Tree Root Of Evil Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[272],
+     alt:"Black folded tee with a money tree, cash stacks and a money bag over Money Is The Root Of All Evil lettering",
+     note:"Black tee. Money tree, root of evil."},
+    {id:"tattooed-duck-couple-a1-d1-tee", name:"Tattooed Duck A1 D1 Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[273],
+     alt:"Grey folded tee with a tattooed cartoon duck couple over A1 $ D1 lettering",
+     note:"Grey tee. Tattooed duck couple, A1 $ D1."},
+    {id:"winged-skull-hood-woman-death-angel-tee", name:"Winged Skull-Hood Death$ Angel$ Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[274],
+     alt:"Grey folded tee with a winged woman in a purple skull hood over Death$ Angel$ lettering",
+     note:"Grey tee. Winged skull hood, Death$ Angel$."},
+    {id:"suited-man-first-you-get-the-money-tee", name:"First You Get The Money Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[275],
+     alt:"Black folded tee with a framed suited-man portrait over First You Get The Money lettering",
+     note:"Black tee. Suited portrait, money first."},
+    {id:"oil-field-pin-up-oildale-stupid-tee", name:"Oil Field Pin-Up Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[276],
+     alt:"Grey tee with an oil-field pin-up, pumpjacks, a derrick and falling cash under Oildale Stupid lettering",
+     note:"Grey tee. Oil field pin-up, falling cash."},
+    {id:"split-genius-cartoon-scientist-whos-dumb-tee", name:"Split Genius Who's Dumb Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[277],
+     alt:"Black folded tee with a split genius and green cartoon scientist face among formulas under Who's Dumb, Me Or You lettering",
+     note:"Black tee. Split genius, who's dumb."},
+    {id:"lips-smileys-diamonds-hardstyle-taste-tee", name:"Dripping Lips Hardstyle Taste Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[278],
+     alt:"Black folded tee with dripping lips, neon smileys and diamonds under Hardstyle, u can get a taste lettering",
+     note:"Black tee. Dripping lips, neon smileys."},
+    {id:"green-dripping-killa-b-bunny-dollars-tee", name:"Killa B Bunny Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[279],
+     alt:"Black folded tee with a green dripping bunny face, X eyes and dollar signs under Killa B lettering",
+     note:"Black tee. Dripping green bunny, dollars."},
+    {id:"stitched-winged-bunny-reaper-no-dirty-bunny-tee", name:"Winged Bunny Reaper Dirty Bunny Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[280],
+     alt:"Black folded tee with a stitched winged bunny reaper and scythe under I ant no dirty bunny lettering",
+     note:"Black tee. Winged bunny reaper, scythe."},
+    {id:"leopard-tattoo-flash-collage-1111-lucky-7-tee", name:"Leopard Tattoo Flash 11:11 Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[281],
+     alt:"Black folded tee with a leopard tattoo flash collage, 11:11 and lucky 7 details",
+     note:"Black tee. Tattoo flash, 11:11, lucky 7."},
+    {id:"beanie-kid-spade-card-star-tee", name:"Beanie Kid & Spade Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[282],
+     alt:"Black folded tee with a beanie kid, spade card and yellow star",
+     note:"Black tee. Beanie kid, spade, star."},
+    {id:"welder-flames-dollars-buird-work-tee", name:"Welder Flames Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[283],
+     alt:"Black folded tee with a welder, flames and dollar signs over a Buird Work banner",
+     note:"Black tee. Welder sparks, flames, dollars."},
+    {id:"bunny-coin-mushroom-skull-dont-hate-the-players-tee", name:"Bunny Coin Don't Hate The Players Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[284],
+     alt:"Black folded tee with a bunny coin, mushroom skull, cards and dice over Don't hate the players lettering",
+     note:"Black tee. Bunny coin, mushroom skull."},
+    {id:"jester-puppet-be-my-puppet-not-my-toy-tee", name:"Jester Puppet Not My Toy Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[285],
+     alt:"Black folded tee with a jester marionette puppet under Be My Puppet Not My Toy lettering",
+     note:"Black tee. Jester puppet on strings."},
+    {id:"neon-burlap-bogeyman-dice-tee", name:"Neon Bogeyman Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[286],
+     alt:"Black tee with a neon stitched burlap bogeyman, dice and spiders",
+     note:"Black tee. Neon bogeyman, dice, spiders."},
+    {id:"green-crowned-bogeyman-dice-box-skulls-tee", name:"Crowned Bogeyman Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[287],
+     alt:"Black folded tee with a green crowned bogeyman bursting from a skull dice box with cards and chips",
+     note:"Black tee. Crowned bogeyman, skull dice box."},
+    {id:"green-gamblin-boogey-man-buffet-casino-dice-tee", name:"Gamblin' Boogey Man Casino Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[288],
+     alt:"Black folded tee with a green stitched bogeyman over red dice and Gamblin' Boogey Man Buffet and Casino lettering",
+     note:"Black tee. Green bogeyman, casino dice."},
+    {id:"im-the-one-school-lettering-tee", name:"I'm The One Lettering Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[289],
+     alt:"Black folded tee with mint-green lettering reading I'm the one that up and school with them",
+     note:"Black tee. Mint-green lettering, front and center."},
+    {id:"certified-boogie-man-glow-green-tee", name:"Certified Boogie Man Green Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[290],
+     alt:"Black folded tee with a glow-green stitched bogeyman, ghosts, masks and money bags under Certified Boogie Man lettering",
+     note:"Black tee. Glow-green bogeyman, ghosts, money bags."},
+    {id:"certified-boogie-man-white-graphic-tee", name:"Certified Boogie Man White Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[291],
+     alt:"Black folded tee with a white stitched bogeyman, ghosts and money bags under Certified Boogie Man lettering",
+     note:"Black tee. White bogeyman, ghosts, money bags."},
+    {id:"white-spade-pattern-wing-charm-custom-sneakers", name:"White Spade Wing Sneakers", label:"Footwear", cats:["Footwear"], img:window.DAM_IMGS[292],
+     alt:"White DAM.iNK custom high-top sneakers with black spade pattern and winged Deaths Angels charms",
+     note:"DAM.iNK custom concept piece. Spade pattern, winged charms.", shoe:true},
+    {id:"grey-red-death-angel-wing-keychain-custom-sneakers", name:"Grey Red Death$ Angel$ Wing Sneakers", label:"Footwear", cats:["Footwear"], img:window.DAM_IMGS[293],
+     alt:"Grey, black and red DAM.iNK custom high-top sneakers with Death$ Angel$ lettering, a winged skull keychain and a matching cap",
+     note:"DAM.iNK custom concept piece. Winged keychain and cap to match.", shoe:true},
+    {id:"black-winged-spade-cage-swim-set", name:"Black Winged Spade Swim Set", label:"Swim", cats:["Swim","Sets"], img:window.DAM_IMGS[294],
+     alt:"Black cage-strap swim set with a winged DAM.iNK spade emblem on the top",
+     note:"Cage straps up top. Winged spade emblem on the chest."},
+    {id:"black-bandana-paisley-wing-tag-custom-sneaker", name:"Black Bandana Wing Sneaker", label:"Footwear", cats:["Footwear"], img:window.DAM_IMGS[295],
+     alt:"Black bandana paisley DAM.iNK custom high-top sneaker with a winged DAM.iNK tag",
+     note:"DAM.iNK custom concept piece. Bandana paisley, winged tag.", shoe:true},
+    {id:"black-red-winged-cross-graffiti-shirt-pants-set", name:"Black Red Winged Cross Graffiti Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[296],
+     alt:"Black and red shirt and pants set with winged crosses, a winged Death$ emblem and graffiti lettering",
+     note:"Shirt and pants. Winged crosses, graffiti throughout."},
+    {id:"white-death-angel-crop-sweatshirt-legging-set", name:"White Death$ Angel$ Crop Legging Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[297],
+     alt:"White Death$ Angel$ crop sweatshirt with a winged dollar emblem and red, white and black leggings, front and back",
+     note:"Crop sweatshirt and leggings. Winged dollar emblem."},
+    {id:"death-angels-on-my-mind-cherub-ace-tee", name:"Death$Angel$ On My Mind Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[298],
+     alt:"Black tee with a sleeping cherub on cash, a skeleton hand holding an ace of spades and Death$Angel$ On My Mind and Cash Hustle lettering",
+     note:"Black tee. Cherub, skeleton hand, ace of spades."},
+    {id:"black-white-death-angel-winged-dollar-ace-hoodie-tracksuit-set", name:"Black White Death$ Angel$ Ace Tracksuit Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[299],
+     alt:"Black and white Death$ Angel$ zip hoodie tracksuit set with white wings, a winged dollar emblem and ace of spades cards",
+     note:"Zip hoodie and pants. White wings, dollar, aces."},
+    {id:"red-cut-out-lace-up-death-angel-wanted-dress", name:"Red Death$ Angel Wanted Dress", label:"Tops", cats:["Tops"], img:window.DAM_IMGS[300],
+     alt:"Red cut-out lace-up dress with a white winged dollar, skeleton hand and ace graphic under Death$ Angel Wanted lettering",
+     note:"Red dress. Cut-outs, lace-up sides, winged dollar."},
+    {id:"light-denim-death-angel-gold-chains-wings-ace-cargo-set", name:"Light Denim Death$ Angel$ Gold Ace Cargo Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[301],
+     alt:"Light denim Death$ Angel$ crop top and cargo pants set with layered gold chains, gold wings and an ace of spades card",
+     note:"Denim crop top and cargos. Gold chains, gold wings."},
+    {id:"black-death-angel-gold-wings-chains-ace-hoodie-tracksuit-set", name:"Black Death$ Angel$ Gold Ace Tracksuit Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[302],
+     alt:"Black Death$ Angel$ hoodie tracksuit set with gold wings, layered gold chains, white feather graphics and an ace of spades card",
+     note:"Hoodie and pants. Gold wings, chains, ace."},
+    {id:"black-death-angel-dollar-ace-joggers", name:"Black Death$ Angel$ Dollar Ace Joggers", label:"Bottoms", cats:["Bottoms"], img:window.DAM_IMGS[303],
+     alt:"Black joggers with grey dollar signs, an ace of spades card and Death$ Angel$ lettering down the leg",
+     note:"Black joggers. Dollars, ace, leg lettering."},
+    {id:"black-damink-back-graphic-death-angel-22-sleeve-hoodie", name:"Black DAM.iNK Death$ Angel$ 22 Hoodie", label:"Hoodies", cats:["Hoodies","Tops"], img:window.DAM_IMGS[304],
+     alt:"Back of a black hoodie with white DAM.iNK lettering and Death$ Angel$ 22 lettering down both sleeves",
+     note:"Black hoodie. DAM.iNK back, 22 on the sleeves."},
+    {id:"black-red-damink-knimad-scorpion-corset-hooded-set", name:"Black Red KNi.MAD Scorpion Corset Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[305],
+     alt:"Black and red DAM.iNK KNi.MAD hooded set with a winged dollar emblem, red scorpion corset, straps, buckles and chains",
+     note:"Hooded top and pants. Scorpion corset, straps."},
+    {id:"black-neon-winged-diamond-dollar-scorpion-damink-knimad-tee", name:"Black Neon KNi.MAD Scorpion Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[306],
+     alt:"Black tee on a mannequin with a neon winged diamond, dollar sign and scorpion graphic over DAM.iNK KNi.MAD lettering",
+     note:"Black tee. Neon wings, diamond, scorpion."},
+    {id:"money-on-my-mind-cherub-cash-stack-tee", name:"Money On My Mind Cherub Tee", label:"Tees", cats:["Tees","Tops"], img:window.DAM_IMGS[307],
+     alt:"Black tee with a sleeping cherub on a cash stack under Money On My Mind and Cash Hustle lettering",
+     note:"Black tee. Cherub on cash, Money On My Mind."},
+    {id:"black-damink-death-angel-winged-reaper-crop-hoodie-ripped-jeans-set", name:"Black Death$ Angel Winged Reaper Jeans Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[308],
+     alt:"Black DAM.iNK Death$ Angel crop hoodie with a winged reaper and fishnet panel, worn with ripped black jeans",
+     note:"Crop hoodie and ripped jeans. Winged reaper, fishnet panel."},
+    {id:"teal-tie-dye-damink-death-angel-winged-reaper-hoodie-tracksuit-set", name:"Teal Tie-Dye Death$ Angel Reaper Tracksuit Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[309],
+     alt:"Teal tie-dye DAM.iNK Death$ Angel hoodie tracksuit set with a winged reaper on the chest and leg",
+     note:"Hoodie and pants. Teal tie-dye, winged reaper."},
+    {id:"black-pink-damink-death-angel-crop-tank-wide-leg-pants-set", name:"Black Pink Death$ Angel Wide-Leg Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[310],
+     alt:"Black and pink DAM.iNK Death$ Angel crop tank and wide-leg pants set with pink winged reaper graphics",
+     note:"Crop tank and wide-leg pants. Pink reaper wings."},
+    {id:"white-pink-damink-death-angel-crop-tank-wide-leg-pants-set", name:"White Pink Death$ Angel Wide-Leg Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[311],
+     alt:"White DAM.iNK Death$ Angel crop tank with pink wide-leg pants and winged reaper graphics",
+     note:"White crop tank, pink pants. Winged reaper throughout."},
+    {id:"black-pink-damink-death-angel-tee-shorts-set", name:"Black Pink Death$ Angel Tee Shorts Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[312],
+     alt:"Black tee and shorts set with pink DAM.iNK Death$ Angel winged reaper graphics",
+     note:"Tee and shorts. Pink winged reaper, thorns."},
+    {id:"black-red-damink-death-angel-chain-cargo-pants", name:"Black Red Death$ Angel Chain Cargos", label:"Bottoms", cats:["Bottoms"], img:window.DAM_IMGS[313],
+     alt:"Black and red DAM.iNK Death$ Angel cargo pants with chains, buckles, winged reapers and crosses",
+     note:"Cargo pants. Chains, buckles, winged reapers."},
+    {id:"black-white-damink-deaths-angel-sleeveless-hoodie-pants-set", name:"Black White Death$ Angel Sleeveless Hoodie Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[314],
+     alt:"Black and white DAM.iNK Deaths Angel sleeveless hoodie and pants set with a winged reaper, roses and crosses",
+     note:"Sleeveless hoodie and pants. Reaper, roses, crosses."},
+    {id:"white-rose-damink-death-angel-winged-cargo-joggers", name:"White Rose Death$ Angel Cargo Joggers", label:"Bottoms", cats:["Bottoms"], img:window.DAM_IMGS[315],
+     alt:"White DAM.iNK Death$ Angel cargo joggers with rose-toned winged reapers, shown front and back",
+     note:"Cargo joggers. Rose wings, front and back."},
+    {id:"black-death-angel-winged-reaper-buckle-chain-crop-hoodie", name:"Black Death Angel Buckle Crop Hoodie", label:"Hoodies", cats:["Hoodies","Tops"], img:window.DAM_IMGS[316],
+     alt:"Black Death Angel crop hoodie with a winged reaper, buckle straps, cut-out shoulders and hanging chains",
+     note:"Crop hoodie. Buckle straps, chains, winged reaper."},
+    {id:"black-red-damink-winged-reaper-cut-out-tank-wide-pants-set", name:"Black Red Winged Reaper Cut-Out Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[317],
+     alt:"Black and red DAM.iNK cut-out tank and wide pants set with a red winged reaper and roses",
+     note:"Cut-out tank and wide pants. Red reaper, roses."},
+    {id:"black-white-split-damink-ace-of-spades-angel-reaper-zip-hoodie", name:"Black White Ace Angel Reaper Zip Hoodie", label:"Hoodies", cats:["Hoodies","Tops"], img:window.DAM_IMGS[318],
+     alt:"Black and white split DAM.iNK zip hoodie with an angel on the white side, a reaper on the black side and ace of spades marks",
+     note:"Split zip hoodie. Angel one side, reaper the other."},
+    {id:"navy-gold-damink-reaper-angel-hoodie-tracksuit-set", name:"Navy Gold Reaper & Angel Tracksuit Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[319],
+     alt:"Navy DAM.iNK hoodie tracksuit set with gold reaper and angel artwork, wings, roses and skulls",
+     note:"Hoodie and pants. Gold reaper and angel on navy."},
+    {id:"black-damink-cherub-rose-born-to-rise-crop-zip-hoodie-shorts-set", name:"Black Born To Rise Cherub Shorts Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[320],
+     alt:"Black DAM.iNK crop zip hoodie and shorts set with cherubs, red roses, a winged cross and Born to Rise lettering",
+     note:"Crop zip hoodie and shorts. Cherubs, roses, Born to Rise."},
+    {id:"baddieztoonz-winged-angels-loyalty-over-everything-art-print", name:"Winged Angels Loyalty Over Everything Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[321],
+     alt:"DAM.iNK art print of a winged woman in Angels jeans and heels with Loyalty Over Everything graffiti",
+     note:"Winged Angels art print. Loyalty over everything.", print:true},
+    {id:"damink-art-clothing-line-winged-knight-dream-create-rebel-art-print", name:"Winged Knight Dream Create Rebel Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[322],
+     alt:"Blue and silver DAM.iNK Art and Clothing Line art print of a winged knight with a sword, Dream Create Rebel, Est. 2026",
+     note:"Winged knight art print. Dream. Create. Rebel. Est. 2026.", print:true},
+    {id:"damink-rare-breed-red-lips-winged-reaper-chess-queen-art-print", name:"Rare Breed Winged Reaper Chess Queen Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[323],
+     alt:"DAM.iNK Rare Breed art print with red lips, a winged reaper, marble and jewels, and a crowned chess queen pendant",
+     note:"Rare Breed art print. Red lips, winged reaper, chess queen.", print:true},
+    {id:"damink-blue-glitter-vampire-lips-skull-cherries-art-print", name:"Blue Glitter Vampire Lips Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[324],
+     alt:"DAM.iNK art print of blue glitter vampire lips holding two jeweled skull cherries, one laughing and one crying",
+     note:"Blue glitter vampire lips. Jeweled skull cherries.", print:true},
+    {id:"hali-bandana-graffiti-portrait-damink-art-print", name:"HALI Bandana Graffiti Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[325],
+     alt:"HALI graffiti art print of a tattooed woman in a teal bandana against a brick wall, signed DAM.iNK",
+     note:"HALI bandana portrait. Graffiti on brick.", print:true},
+    {id:"damink-heart-city-lowrider-rose-graffiti-art-print", name:"Heart City Lowrider Rose Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[326],
+     alt:"DAM.iNK graffiti art print with a heart frame holding a portrait and city skyline, a lowrider, and a large red rose",
+     note:"Heart, city, and lowrider. Rose in full color.", print:true},
+    {id:"damink-you-suck-rainbow-graffiti-art-print", name:"You Suck Rainbow Graffiti Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[327],
+     alt:"DAM.iNK You Suck rainbow graffiti art print with a tattooed woman sticking out her tongue against a brick wall",
+     note:"You Suck in rainbow graffiti. Brick wall behind.", print:true},
+    {id:"damink-cosmic-skull-rainbow-tears-graffiti-art-print", name:"Cosmic Skull Rainbow Tears Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[328],
+     alt:"DAM.iNK cosmic graffiti art print of a face with rainbow tears over a skull, with planets and stars on a brick wall",
+     note:"Cosmic skull art print. Rainbow tears, planets overhead.", print:true},
+    {id:"damink-h-cap-bandana-graffiti-art-print", name:"H Cap Bandana Graffiti Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[329],
+     alt:"DAM.iNK graffiti art print of a man in a blue H cap and bandana holding a spray can toward the viewer on a brick wall",
+     note:"H cap and bandana. Spray can front and center.", print:true},
+    {id:"damink-royal-jester-challenge-let-the-games-begin-art-print", name:"Royal Jester Let The Games Begin Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[330],
+     alt:"DAM.iNK The Royal Jester Challenge art print with a crowned jester, skull scepter, playing cards, and Let the Games Begin lettering on brick",
+     note:"Royal jester art print. Let the games begin.", print:true},
+    {id:"damink-not-playing-with-a-full-deck-lucid-visionz-jester-art-print", name:"Not Playing With A Full Deck Jester Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[331],
+     alt:"DAM.iNK art print of a purple-hatted jester bursting through playing cards with skulls and Not Playing With a Full Deck lettering",
+     note:"Jester and playing cards. Not playing with a full deck.", print:true},
+    {id:"damink-death-tarot-reaper-on-horse-art-print", name:"Death Tarot Reaper Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[332],
+     alt:"DAM.iNK Death tarot art print with an armored reaper holding a scythe on a black horse, roses and lilies below",
+     note:"Death tarot art print. Reaper on a black horse.", print:true},
+    {id:"damink-no-rules-oni-mask-skeleton-crew-art-print", name:"No Rules Oni Skeleton Crew Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[333],
+     alt:"DAM.iNK No Rules art print with a red oni mask, hooded crew, and a skeleton in sunglasses and a Dead Inside beanie on brick",
+     note:"No Rules art print. Oni mask and skeleton crew.", print:true},
+    {id:"damink-right-side-brain-whiskey-snake-skull-heart-art-print", name:"Right Side Brain Whiskey Heart Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[334],
+     alt:"DAM.iNK Right Side Brain whiskey art print with a black snake coiled around bottles, skulls, chains, and a red heart",
+     note:"Whiskey bottles, snake, and skulls. Heart in the middle.", print:true},
+    {id:"damink-cosmic-astronaut-leaf-art-print", name:"Cosmic Astronaut Leaf Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[335],
+     alt:"DAM.iNK cosmic art print of an astronaut floating among green leaves, stars, and small cartoon creatures on brick",
+     note:"Cosmic astronaut art print. Leaves and stars all around.", print:true},
+    {id:"damink-in-god-we-trust-eye-skull-collage-art-print", name:"In God We Trust Eye Skull Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[336],
+     alt:"DAM.iNK In God We Trust collage art print with glowing eyes, skulls, falling money, an angel, and flames",
+     note:"Eye and skull collage. In God We Trust.", print:true},
+    {id:"damink-haunted-castle-ghost-plumber-parody-art-print", name:"Haunted Castle Ghosts Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[337],
+     alt:"DAM.iNK haunted castle art print with a cap-wearing plumber leaping among grinning ghosts in purple and neon",
+     note:"Haunted castle. Ghosts in purple neon.", print:true},
+    {id:"damink-tiki-masks-eye-flowers-psychedelic-art-print", name:"Tiki Masks Psychedelic Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[338],
+     alt:"DAM.iNK psychedelic art print with tiki masks, a large rainbow eye, eye-centered flowers, and a dreamcatcher",
+     note:"Tiki masks and eye flowers. Full psychedelic color.", print:true},
+    {id:"damink-melting-planet-mushroom-checker-road-art-print", name:"Melting Planet Checker Road Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[339],
+     alt:"DAM.iNK art print with a melting ringed planet, rainbow mushrooms, eyeballs, and a winding checkerboard road over dripping lettering",
+     note:"Melting planet art print. Mushrooms and a checker road.", print:true},
+    {id:"damink-giant-eye-winged-devil-god-throne-art-print", name:"Giant Eye Winged Devil Throne Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[340],
+     alt:"DAM.iNK art print with a giant dripping purple eye over a winged horned figure on a throne, pillars, globes, and skulls",
+     note:"Giant eye over the throne. Wings, pillars, and skulls.", print:true},
+    {id:"damink-777-1111-leopard-tattoo-flash-art-print", name:"777 Leopard Tattoo Flash Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[341],
+     alt:"DAM.iNK tattoo flash art print on leopard print with 777, 11:11, roses, dice, an eye, lips, and lucky seven motifs",
+     note:"Tattoo flash collage. 777, 11:11, roses and dice.", print:true},
+    {id:"damink-dollar-eye-bill-art-print", name:"Dollar Eye Bill Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[342],
+     alt:"DAM.iNK art print of a rainbow iris eye with a dollar sign pupil set into a stylized banknote with dripping lettering",
+     note:"Dollar sign in a rainbow eye. Banknote frame.", print:true},
+    {id:"damink-see-no-evil-hear-no-evil-speak-no-evil-money-rolls-art-print", name:"See Hear Speak No Evil Money Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[343],
+     alt:"DAM.iNK art print with three banded rolls of banknotes and See No Evil, Hear No Evil, Speak No Evil graffiti in cosmic color",
+     note:"Money rolls art print. See, hear, and speak no evil.", print:true},
+    {id:"damink-melting-mushroom-third-eye-scientist-parody-art-print", name:"Melting Mushroom Third-Eye Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[344],
+     alt:"DAM.iNK art print of a spiky-haired scientist face melting in neon color with mushrooms and a third eye",
+     note:"Melting scientist. Mushrooms and a third eye.", print:true},
+    {id:"damink-stay-real-good-vibes-red-hoodie-art-print", name:"Stay Real Good Vibes Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[345],
+     alt:"DAM.iNK Stay Real art print with a masked figure in a red hoodie crouching by a graffiti wall reading Good Vibes",
+     note:"Stay Real art print. Red hoodie, Good Vibes wall.", print:true},
+    {id:"damink-purple-skeleton-bottle-art-print", name:"Purple Skeleton Bottle Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[346],
+     alt:"DAM.iNK art print of a glowing purple bottle with a horned skull stopper holding two skeletons in blue and pink flame",
+     note:"Purple skeleton bottle. Blue and pink flame inside.", print:true},
+    {id:"damink-snake-queen-candle-skull-throne-art-print", name:"Snake Queen Skull Throne Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[347],
+     alt:"DAM.iNK art print of a snake-haired queen with a serpent tail on a skull throne, candles and rainbow smoke around her",
+     note:"Snake queen on a skull throne. Candles and rainbow smoke.", print:true},
+    {id:"damink-skeleton-wizard-spellbook-art-print", name:"Skeleton Wizard Spellbook Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[348],
+     alt:"DAM.iNK art print of a skeleton wizard in a tall hat holding a glowing spellbook under a full moon",
+     note:"Skeleton wizard art print. Spellbook under the moon.", print:true},
+    {id:"damink-neon-reaper-butterfly-lily-art-print", name:"Neon Reaper Butterfly Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[349],
+     alt:"DAM.iNK neon art print of a hooded reaper holding a rainbow butterfly beside purple lilies and a glowing moon",
+     note:"Neon reaper art print. Butterfly and lilies.", print:true},
+    {id:"damink-death-walks-beside-me-loyalty-and-honor-crowned-skull-art-print", name:"Death Walks Beside Me Crowned Skull Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[350],
+     alt:"DAM.iNK Death Walks Beside Me art print with a crowned winged skull, red eyes, gears, chains, and Loyalty and Honor lettering",
+     note:"Crowned skull art print. Loyalty and honor.", print:true},
+    {id:"damink-neon-clown-balloon-paper-boat-horror-art-print", name:"Neon Clown Balloon Horror Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[351],
+     alt:"DAM.iNK neon horror art print with a red-outlined clown face, a hooded figure holding a red balloon, and a paper boat",
+     note:"Neon clown horror. Red balloon and paper boat.", print:true},
+    {id:"damink-lucid-visionz-skeleton-jester-fun-house-carnival-art-print", name:"Skeleton Jester Fun House Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[352],
+     alt:"DAM.iNK Lucid Visionz art print of a giant skeleton jester looming over a fun house, carousel, and carnival tickets",
+     note:"Skeleton jester carnival. Fun house and carousel below.", print:true},
+    {id:"damink-green-flame-ace-of-spades-reaper-art-print", name:"Green Flame Ace Reaper Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[353],
+     alt:"DAM.iNK art print of a hooded reaper with glowing green eyes holding an ace of spades card in green flame",
+     note:"Green flame reaper. Ace of spades in hand.", print:true},
+    {id:"damink-rainbow-reaper-demon-art-print", name:"Rainbow Reaper Demon Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[354],
+     alt:"DAM.iNK rainbow art print of a hooded reaper with a scythe and a small green-eyed demon amid bats and flame",
+     note:"Rainbow reaper art print. Demon at his side.", print:true},
+    {id:"damink-purple-jester-clown-crew-lvai-art-print", name:"Purple Jester Clown Crew Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[355],
+     alt:"DAM.iNK art print with a purple checkered jester reaching forward and three clown figures in purple lightning",
+     note:"Purple jester crew. Lightning all around.", print:true},
+    {id:"damink-keep-going-clock-money-collage-art-print", name:"Keep Going Clock Money Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[356],
+     alt:"DAM.iNK Keep Going collage art print with a large clock, money, red lips, a purple crown, and praying hands",
+     note:"Keep Going collage. Clock, money, and crown.", print:true},
+    {id:"damink-puppet-strings-zombie-art-print", name:"Puppet Strings Zombie Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[357],
+     alt:"DAM.iNK art print of a zombie figure hanging from puppet strings held by a giant hand in neon pink and blue",
+     note:"Puppet strings zombie. Neon pink and blue.", print:true},
+    {id:"damink-rainbow-moon-lake-woman-art-print", name:"Rainbow Moon Lake Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[358],
+     alt:"DAM.iNK art print of a woman with flowers in her hair sitting by a lake under a dripping rainbow moon",
+     note:"Rainbow moon over the lake. Flowers in her hair.", print:true},
+    {id:"damink-sun-moon-faces-rainbow-waves-art-print", name:"Sun Moon Rainbow Waves Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[359],
+     alt:"DAM.iNK art print with orange sun faces flanking a pale moon face over black and rainbow psychedelic waves",
+     note:"Sun and moon faces. Rainbow waves on black.", print:true},
+    {id:"damink-purple-skull-butterfly-spider-cross-art-print", name:"Purple Skull Butterfly Cross Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[360],
+     alt:"DAM.iNK art print with a cracked skull, purple butterflies, a spider in its web, chains, a cross, and a purple rose",
+     note:"Purple skull art print. Butterflies, spider, and cross.", print:true},
+    {id:"damink-three-cherubs-see-hear-speak-no-evil-gold-d-art-print", name:"Three Cherubs No Evil Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[361],
+     alt:"DAM.iNK circular art print of three winged cherubs covering eyes, ears, and mouth with gold D lettering and crowns",
+     note:"Three cherubs art print. See, hear, and speak no evil.", print:true},
+    {id:"damink-rainbow-drip-hoodie-bunny-art-print", name:"Rainbow Drip Bunny Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[362],
+     alt:"DAM.iNK art print of a hooded bunny character with rainbow drip ears, X eyes, sharp teeth, and sneakers",
+     note:"Rainbow drip bunny. Hoodie, X eyes, sharp grin.", print:true},
+    {id:"damink-neon-cherubs-see-hear-speak-no-evil-graffiti-art-print", name:"Neon Cherubs No Evil Graffiti Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[363],
+     alt:"DAM.iNK neon graffiti art print of three stacked cherubs covering eyes, ears, and mouth amid flames and tags",
+     note:"Neon cherubs graffiti. See, hear, and speak no evil.", print:true},
+    {id:"damink-pyramid-eye-octopus-skull-art-print", name:"Pyramid Eye Octopus Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[364],
+     alt:"DAM.iNK art print of a giant skull with a pyramid eye on its forehead, blue octopus tentacles, flowers, and lightning",
+     note:"Pyramid eye skull. Octopus tentacles below.", print:true},
+    {id:"damink-neon-symbiote-monster-collage-art-print", name:"Neon Fang Monster Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[365],
+     alt:"DAM.iNK neon collage art print with a blue fang monster baring its teeth, skulls, a ghost, and lightning in pink and purple",
+     note:"Neon fang monster collage. Fangs front and center.", print:true},
+    {id:"damink-red-butterflies-green-spiral-art-print", name:"Red Butterflies Spiral Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[366],
+     alt:"DAM.iNK art print with dripping red and black butterflies over a green and black spiral wave background",
+     note:"Red butterflies art print. Green spiral behind.", print:true},
+    {id:"damink-nom-nom-zombies-creepin-it-real-collage-art-print", name:"Nom Nom Zombies Creepin It Real Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[367],
+     alt:"DAM.iNK Nom Nom zombies collage art print with eyeballs, brains, zombie hands, and Creepin It Real lettering in neon green and pink",
+     note:"Nom Nom zombie collage. Creepin it real.", print:true},
+    {id:"damink-pink-green-scene-collage-art-print", name:"Pink Green Scene Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[368],
+     alt:"DAM.iNK pink and green scene collage art print with skulls, stars, safety pins, checker patterns, guitars, and cartoon figures",
+     note:"Pink and green scene collage. Skulls, stars, and checker print.", print:true},
+    {id:"damink-skull-mushroom-collage-art-print", name:"Skull Mushroom Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[369],
+     alt:"DAM.iNK skull and mushroom collage art print with flaming skulls, a spellbook, a moon face, and yellow DAM.iNK lettering",
+     note:"Skull and mushroom collage. Flaming skulls and a spellbook.", print:true},
+    {id:"damink-bite-me-taste-it-pink-green-collage-art-print", name:"Bite Me Taste It Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[370],
+     alt:"DAM.iNK Bite Me Taste It collage art print in hot pink and neon green with lips, cherries, a hot rod, and a winged heart",
+     note:"Bite Me, Taste It collage. Hot pink and neon green.", print:true},
+    {id:"damink-one-day-at-a-time-collage-art-print", name:"One Day At A Time Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[371],
+     alt:"DAM.iNK One Day At A Time collage art print with toxic skulls, a unicorn, a reaper, a rainbow, and a skull hourglass in neon color",
+     note:"One Day At A Time collage. Unicorn, reaper, and skull hourglass.", print:true},
+    {id:"damink-psycho-mushroom-collage-art-print", name:"Psycho Mushroom Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[372],
+     alt:"DAM.iNK Psycho mushroom collage art print with a rainbow mushroom, a melting smiley, a street sign, and glowing mushrooms",
+     note:"Psycho mushroom collage. Rainbow rings and glowing mushrooms.", print:true},
+    {id:"damink-rainbow-scene-collage-art-print", name:"Rainbow Scene Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[373],
+     alt:"DAM.iNK rainbow scene collage art print with stars, beads, cartoon figures, and pink and green DAM.iNK lettering",
+     note:"Rainbow scene collage. Stars, beads, and cartoon figures.", print:true},
+    {id:"damink-cosmic-galaxy-woman-coffee-art-print", name:"Cosmic Galaxy Coffee Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[374],
+     alt:"DAM.iNK cosmic art print of a galaxy-haired woman sitting cross-legged on a branch holding a coffee mug under the stars",
+     note:"Cosmic galaxy woman. Coffee mug in hand, stars overhead.", print:true},
+    {id:"damink-melting-plumber-mushroom-parody-art-print", name:"Melting Mushroom Plumber Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[375],
+     alt:"DAM.iNK art print of a melting cap-wearing plumber with spiral eyes, dripping mushrooms, and neon geometric shapes",
+     note:"Melting plumber. Spiral eyes and dripping mushrooms.", print:true},
+    {id:"damink-rainbow-plumber-parody-art-print", name:"Rainbow Plumber Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[376],
+     alt:"DAM.iNK art print of a red-capped plumber with spiral eyes spilling a rainbow stream beside a heart-eyed face on black",
+     note:"Rainbow plumber. Spiral eyes, rainbow stream.", print:true},
+    {id:"damink-cartoon-scientist-portal-collage-parody-art-print", name:"Cartoon Scientist Portal Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[377],
+     alt:"DAM.iNK collage art print with a spiky-haired cartoon scientist, a glowing green portal, tentacles, and pink DAM.iNK lettering",
+     note:"Cartoon scientist portal collage. Green portal and tentacles.", print:true},
+    {id:"damink-neon-glow-collage-art-print", name:"Neon Glow Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[378],
+     alt:"DAM.iNK neon glow collage art print with a glowing shark, sea turtle, jellyfish brain, cocktails, and pink neon lettering",
+     note:"Neon glow collage. Shark, turtle, and pink neon.", print:true},
+    {id:"damink-astronaut-money-bag-galaxy-art-print", name:"Astronaut Money Bag Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[379],
+     alt:"DAM.iNK art print of an astronaut floating through a colorful galaxy holding a green money bag, with a ringed planet and winged money below",
+     note:"Astronaut with a money bag. Galaxy, ringed planet, winged money.", print:true},
+    {id:"damink-rainbow-astronaut-ufo-art-print", name:"Rainbow Astronaut UFO Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[380],
+     alt:"DAM.iNK rainbow art print of an astronaut with a ringed planet reflected in the visor, UFOs beaming light over a swirling galaxy",
+     note:"Rainbow astronaut art print. UFOs and a planet in the visor.", print:true},
+    {id:"damink-melting-smiley-skeleton-cat-collage-art-print", name:"Melting Smiley Skeleton Cat Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[381],
+     alt:"DAM.iNK collage art print with a melting rainbow smiley face, a skeleton cat, a winged skeleton, a bee, and pink DAM.iNK lettering",
+     note:"Melting smiley collage. Skeleton cat, bee, and rainbow drip.", print:true},
+    {id:"damink-777-1111-tattoo-flash-collage-art-print", name:"777 Tattoo Flash Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[382],
+     alt:"DAM.iNK tattoo flash collage art print with 777, 11:11, red lips, a sunflower eye, dice, roses, and lucky seven motifs on leopard print",
+     note:"Tattoo flash collage. 777, 11:11, dice and roses.", print:true},
+    {id:"damink-graffiti-cherubs-inklife-mural-art-print", name:"Graffiti Cherubs Inklife Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[383],
+     alt:"DAM.iNK graffiti mural art print with winged cherubs around a crowned portrait, Inklife tags, and dripping rainbow DAM.iNK lettering",
+     note:"Graffiti cherubs mural. Inklife tags, dripping rainbow letters.", print:true},
+    {id:"damink-pyramid-eye-money-skull-graffiti-mural-art-print", name:"Pyramid Eye Money Skull Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[384],
+     alt:"DAM.iNK graffiti mural art print with a pyramid eye, a hooded money skull holding a banknote cross, candles, and dripping DAM.iNK lettering",
+     note:"Pyramid eye mural. Money skull and banknote cross.", print:true},
+    {id:"damink-dollar-skull-golden-ratio-mural-art-print", name:"Dollar Skull Golden Ratio Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[385],
+     alt:"DAM.iNK mural art print of a giant banknote skull with dollar sign eyes inside a golden ratio spiral, flames and horned figures below",
+     note:"Dollar skull mural. Golden ratio spiral over green flame.", print:true},
+    {id:"damink-clock-devil-angel-in-god-we-trust-mural-art-print", name:"Clock Devil Angel Trust Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[386],
+     alt:"DAM.iNK mural art print with a giant gear clock between a red devil and a winged angel over a pyramid eye and In God We Trust lettering",
+     note:"Clock mural. Devil and angel over In God We Trust.", print:true},
+    {id:"damink-in-heritage-we-trust-skull-astronaut-mural-art-print", name:"In Heritage We Trust Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[387],
+     alt:"DAM.iNK mural art print with a green skull holding a burning building and portrait, an astronaut below, and dripping DAM.iNK lettering",
+     note:"Skull and astronaut mural. Green flame, dripping letters.", print:true},
+    {id:"damink-inheritance-we-trust-hourglass-mural-art-print", name:"Inheritance We Trust Hourglass Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[388],
+     alt:"DAM.iNK mural art print with a banknote hourglass, a pyramid eye, Inheritance We Trust lettering, and rainbow dripping DAM.iNK graffiti",
+     note:"Inheritance We Trust mural. Money hourglass and pyramid eye.", print:true},
+    {id:"damink-queen-of-hearts-torn-card-neon-art-print", name:"Queen Of Hearts Torn Card Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[389],
+     alt:"DAM.iNK neon art print of a torn Queen of Hearts playing card with a crowned queen, glowing hearts, an eye showing through the tear, and dripping rainbow DAM.iNK lettering",
+     note:"Queen of Hearts torn card. Neon hearts and dripping letters.", print:true},
+    {id:"damink-eye-snake-staircase-mural-art-print", name:"Eye Snake Staircase Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[390],
+     alt:"DAM.iNK mural art print with a giant eye in swirling clouds, a green snake, a spiral staircase past skulls, a crow, and moonlit trees",
+     note:"Eye and snake mural. Spiral staircase, skulls, and moonlit trees.", print:true},
+    {id:"damink-cosmic-wizard-bear-mural-art-print", name:"Cosmic Wizard Bear Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[391],
+     alt:"DAM.iNK cosmic mural art print of a bearded bear in a wizard hat and starry robe holding a staff, surrounded by melting clocks, planets, UFOs, and an alien",
+     note:"Cosmic wizard bear mural. Melting clocks, planets, and UFOs.", print:true},
+    {id:"damink-rainbow-winged-reaper-full-moon-art-print", name:"Rainbow Winged Reaper Moon Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[392],
+     alt:"DAM.iNK art print of a hooded skeleton reaper with rainbow wings holding a scythe under a full moon and lightning, with skulls below",
+     note:"Rainbow winged reaper. Full moon, lightning, and skulls.", print:true},
+    {id:"damink-skeleton-angel-clock-castle-art-print", name:"Skeleton Angel Clock Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[393],
+     alt:"DAM.iNK art print of a winged skeleton angel holding a clock before a cliffside castle, with a sun eye, butterflies, and an ornate gold frame",
+     note:"Skeleton angel with a clock. Castle, sun eye, and gold frame.", print:true},
+    {id:"damink-reaper-roulette-cards-art-print", name:"Reaper Roulette Cards Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[394],
+     alt:"DAM.iNK art print of a hooded reaper holding playing cards over a roulette wheel, surrounded by skulls, poker chips, and falling cards",
+     note:"Reaper at the roulette wheel. Playing cards and poker chips.", print:true},
+    {id:"damink-warning-karma-skull-sunflower-mural-art-print", name:"Warning Karma Sunflower Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[395],
+     alt:"DAM.iNK mural art print on a concrete pillar with tattooed women, pink-smoke skulls, purple sunflowers and roses, and Warning lettering",
+     note:"Warning karma mural. Pink-smoke skulls and purple sunflowers.", print:true},
+    {id:"damink-purple-hair-portrait-mural-art-print", name:"Purple Hair Portrait Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[396],
+     alt:"DAM.iNK mural art print on a concrete pillar of a woman with purple and blue hair, hoop earrings, and a raised tattooed hand with a ring",
+     note:"Purple hair portrait mural. Hoop earrings and neon drip.", print:true},
+    {id:"damink-no-money-no-funny-mural-art-print", name:"No Money No Funny Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[397],
+     alt:"DAM.iNK mural art print on a concrete pillar of a woman blindfolded with a banknote, a rose tattoo on her hand, and No Money No Funny lettering",
+     note:"No Money No Funny mural. Banknote blindfold and rose tattoo.", print:true},
+    {id:"damink-dream-play-scream-repeat-horror-mural-art-print", name:"Dream Play Scream Repeat Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[398],
+     alt:"DAM.iNK horror mural art print on a concrete pillar with stacked Dream, Play, Scream, and Repeat panels, masked figures, and dripping DAM.iNK lettering",
+     note:"Dream Play Scream Repeat horror mural. Stacked panels, dripping letters.", print:true},
+    {id:"damink-chain-link-eye-money-mural-art-print", name:"Chain-Link Eye Money Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[399],
+     alt:"DAM.iNK mural art print on a concrete pillar of a green eye and blue hair behind a chain-link fence, with banknotes covering the lower face",
+     note:"Chain-link eye mural. Green eye, banknotes, and neon hair.", print:true},
+    {id:"damink-giant-eye-reaper-mural-art-print", name:"Giant Eye Reaper Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[400],
+     alt:"DAM.iNK mural art print on a concrete pillar of a giant rainbow eye with a hooded reaper holding a scythe inside the iris",
+     note:"Giant eye mural. Hooded reaper inside the rainbow iris.", print:true},
+    {id:"damink-pitbull-money-chain-mural-art-print", name:"Pitbull Money Chain Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[401],
+     alt:"DAM.iNK mural art print on a concrete pillar of a pitbull with a gold chain holding a stack of banknotes in its teeth",
+     note:"Pitbull mural. Gold chain and a stack of banknotes.", print:true},
+    {id:"damink-heart-hands-gold-chain-mural-art-print", name:"Heart Hands Gold Chain Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[402],
+     alt:"DAM.iNK mural art print on a concrete pillar of two hands forming a heart around a raised hand, with a gold rope chain and jeweled pendant",
+     note:"Heart hands mural. Gold rope chain and jeweled pendant.", print:true},
+    {id:"damink-clown-makeup-cap-portrait-mural-art-print", name:"Clown Makeup Portrait Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[403],
+     alt:"DAM.iNK mural art print on a concrete pillar of a tattooed woman with rainbow clown makeup, long blonde hair, and a dark baseball cap",
+     note:"Clown makeup portrait mural. Rainbow hair and rose tattoo.", print:true},
+    {id:"damink-see-hear-speak-no-evil-dolls-mural-art-print", name:"See Hear Speak No Evil Dolls Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[404],
+     alt:"DAM.iNK mural art print on a concrete pillar of three dolls with colorful hair covering their ears, eyes, and mouth, with See Hear Speak No Evil lettering and neon hearts",
+     note:"See Hear Speak No Evil dolls mural. Neon hearts and a crown.", print:true},
+    {id:"damink-skeleton-jester-card-mural-art-print", name:"Skeleton Jester Card Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[405],
+     alt:"DAM.iNK mural art print on a concrete pillar of a skeleton jester in a harlequin costume crouching in front of a giant playing card",
+     note:"Skeleton jester mural. Harlequin costume and giant card.", print:true},
+    {id:"damink-crowned-money-bear-mural-art-print", name:"Crowned Money Bear Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[406],
+     alt:"DAM.iNK mural art print on a concrete pillar of a blue crowned teddy bear holding a green money bag with a dollar sign",
+     note:"Crowned money bear mural. Blue bear and green money bag.", print:true},
+    {id:"damink-sneakers-on-a-wire-mural-art-print", name:"Sneakers On A Wire Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[407],
+     alt:"DAM.iNK mural art print on a concrete pillar of iridescent sneakers hanging by their laces from power lines beside utility poles",
+     note:"Sneakers on a wire mural. Iridescent shoes and power lines.", print:true},
+    {id:"damink-the-world-is-yours-palm-globe-mural-art-print", name:"The World Is Yours Globe Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[408],
+     alt:"DAM.iNK mural art print on a concrete wall with palm trees, a globe, airplanes, a stack of banknotes, a stone statue, and The World Is Yours lettering",
+     note:"The World Is Yours mural. Palm trees, globe, and airplanes.", print:true},
+    {id:"damink-insanity-lucky-masked-trio-mural-art-print", name:"Insanity Lucky Masked Trio Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[409],
+     alt:"DAM.iNK mural art print on a concrete pillar with three masked figures covering their eyes, ears, and mouth between neon portraits and Insanity Lucky lettering",
+     note:"Insanity Lucky mural. Masked trio and neon portraits.", print:true},
+    {id:"damink-clown-mask-lighter-mural-art-print", name:"Clown Mask Lighter Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[410],
+     alt:"DAM.iNK mural art print on a concrete wall with a clown mask held in one hand, neon portraits, an oversized lighter, and dripping DAM.iNK lettering",
+     note:"Clown mask mural. Oversized lighter and neon portraits.", print:true},
+    {id:"damink-money-roses-eight-ball-mural-art-print", name:"Money Roses Eight Ball Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[411],
+     alt:"DAM.iNK mural art print of a portrait framed by pink roses, banknote roses and a banknote bow, an eight ball, poker chips, and a diamond",
+     note:"Money roses mural. Eight ball, poker chips, and a diamond.", print:true},
+    {id:"damink-blue-ink-punk-girl-power-blueprint-art-print", name:"Blue Ink Girl Power Blueprint Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[412],
+     alt:"DAM.iNK blue ink blueprint art print of a punk profile portrait with braided hair, goggles, hoop earrings, a rose tattoo sleeve, and Dream Create Build Your Future lettering",
+     note:"Blue ink blueprint portrait. Dream, create, build your future.", print:true},
+    {id:"damink-ace-of-spades-owl-bat-wing-queen-art-print", name:"Ace Of Spades Owl Queen Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[413],
+     alt:"DAM.iNK art print of a bat-winged queen in a black latex catsuit before a giant ace of spades card, a white owl perched above, gold dollar signs, and graffiti lettering on a brick wall",
+     note:"Ace of spades queen. Bat wings, white owl, and gold dollar signs.", print:true},
+    {id:"damink-pink-coat-winged-owl-rooftop-art-print", name:"Pink Coat Winged Owl Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[414],
+     alt:"DAM.iNK art print of a winged woman in a pink fur coat and black leather pants under a full moon, a white owl on a graffiti rooftop behind her",
+     note:"Pink coat rooftop portrait. Feathered wings and a white owl.", print:true},
+    {id:"damink-winged-shark-siren-owl-mural-art-print", name:"Winged Shark Siren Owl Mural Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[415],
+     alt:"DAM.iNK mural art print of a tattooed winged siren rising from a shark jaw with splashing water, a white owl above her on a graffiti wall",
+     note:"Winged shark siren mural. Splashing water and a white owl.", print:true},
+    {id:"damink-gothic-stitched-bunny-skull-art-print", name:"Gothic Stitched Bunny Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[416],
+     alt:"DAM.iNK art print of a gothic stitched black bunny in a tattered skull-print dress holding a skull staff, under a full moon with bats, a lantern, and skulls",
+     note:"Gothic stitched bunny. Skull staff, full moon, and bats.", print:true},
+    {id:"damink-horned-bat-wing-queen-art-print", name:"Horned Bat-Wing Queen Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[417],
+     alt:"DAM.iNK art print of a horned bat-winged queen with long dark hair and green eyes in a black corset bodysuit, above blue and red graffiti lettering",
+     note:"Horned bat-wing queen. Green eyes and graffiti lettering.", print:true},
+    {id:"damink-hooded-rune-halo-portrait-art-print", name:"Hooded Rune Halo Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[418],
+     alt:"DAM.iNK art print of a hooded portrait with green eyes, face tattoos, and an eye pendant, framed by a circular rune halo above graffiti lettering",
+     note:"Hooded rune halo portrait. Green eyes and face tattoos.", print:true},
+    {id:"damink-red-demon-white-angel-art-print", name:"Red Demon White Angel Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[419],
+     alt:"DAM.iNK art print of a red horned demon with bat wings looming behind a kneeling white-winged angel, above blue and red graffiti lettering",
+     note:"Red demon, white angel. Bat wings over feathered wings.", print:true},
+    {id:"damink-pink-cyber-wing-horned-hoodie-art-print", name:"Pink Cyber Wing Horned Hoodie Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[420],
+     alt:"DAM.iNK art print of a pink-haired horned figure in a skull hoodie with chained mechanical neon wings in a teal forest, above silver graffiti lettering",
+     note:"Pink cyber wings. Horned skull hoodie and chains.", print:true},
+    {id:"damink-emo-bat-wing-boots-art-print", name:"Emo Bat-Wing Boots Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[421],
+     alt:"DAM.iNK art print of an emo bat-winged figure with purple-streaked hair, ripped jeans, and lace-up boots sitting above purple graffiti lettering",
+     note:"Emo bat wings. Ripped jeans and lace-up boots.", print:true},
+    {id:"damink-wanted-poster-red-curls-bat-wing-art-print", name:"Wanted Poster Bat-Wing Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[422],
+     alt:"DAM.iNK art print of a red-curled bat-winged figure in a black corset and striped arm warmers in front of a wanted poster, above red and silver graffiti lettering",
+     note:"Wanted poster portrait. Red curls and bat wings.", print:true},
+    {id:"damink-red-cathedral-bat-wing-art-print", name:"Red Cathedral Bat-Wing Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[423],
+     alt:"DAM.iNK art print of a long red-haired bat-winged figure before a dark cathedral under a red sky, above silver and red graffiti lettering",
+     note:"Red cathedral portrait. Bat wings under a red sky.", print:true},
+    {id:"damink-rose-tattoo-moon-window-art-print", name:"Rose Tattoo Moon Window Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[424],
+     alt:"DAM.iNK art print of a seated figure with red and blue hair and a rose tattoo sleeve beside a night window with a full moon and city skyline, above blue graffiti lettering",
+     note:"Rose tattoo sleeve. Full moon over the city window.", print:true},
+    {id:"damink-when-karma-moves-too-slow-axe-art-print", name:"When Karma Moves Too Slow Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[425],
+     alt:"DAM.iNK art print of a red-haired tattooed figure holding an axe over her shoulder under When Karma Moves Too Slow For Me lettering, above silver graffiti lettering",
+     note:"When karma moves too slow. Axe and skull tattoo sleeve.", print:true},
+    {id:"damink-leather-jacket-doll-purple-splatter-art-print", name:"Leather Jacket Doll Splatter Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[426],
+     alt:"DAM.iNK art print of a pale doll-like figure with copper hair in a black leather jacket against purple and black paint splatter, above purple graffiti lettering",
+     note:"Leather jacket doll. Purple and black splatter.", print:true},
+    {id:"damink-red-space-buns-hearts-art-print", name:"Red Space Buns Hearts Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[427],
+     alt:"DAM.iNK art print of a red-haired portrait with space buns, teal eyes, and a heart throat tattoo surrounded by red hearts, above red and silver graffiti lettering",
+     note:"Red space buns. Teal eyes and floating hearts.", print:true},
+    {id:"damink-capricorn-horned-portrait-art-print", name:"Capricorn Horned Portrait Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[428],
+     alt:"DAM.iNK art print of a horned Capricorn portrait with flowing red hair, green eyes, and a glowing Capricorn glyph on the forehead, above red and silver graffiti lettering",
+     note:"Capricorn horns. Green eyes and a glowing glyph.", print:true},
+    {id:"damink-rainbow-lighter-portrait-art-print", name:"Rainbow Lighter Portrait Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[429],
+     alt:"DAM.iNK art print of a monochrome portrait washed in rainbow light and sparkles holding a lit lighter, above iridescent graffiti lettering",
+     note:"Rainbow light portrait. Lit lighter and sparkles.", print:true},
+    {id:"damink-skull-face-sunflower-butterfly-art-print", name:"Skull Face Sunflower Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[430],
+     alt:"DAM.iNK art print of a green-eyed portrait with a skull revealed across the face, framed by sunflowers and orange butterflies, above red and silver graffiti lettering",
+     note:"Skull face portrait. Sunflowers and orange butterflies.", print:true},
+    {id:"damink-red-rules-crown-tee", name:"Red Rules Crown Tee", label:"Tops", cats:["Tops","Tees"], img:window.DAM_IMGS[431],
+     alt:"Folded black DAM.iNK tee with a silver crown and red heart crest, displayed before a red-haired queen on a gold throne under Red Rules lettering",
+     note:"Red Rules crown tee. Silver crown, broken-heart crest."},
+    {id:"damink-owl-resist-feelings-winged-spade-pendant-art-print", name:"Owl Resist Feelings Spade Pendant Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[432],
+     alt:"Black-and-white DAM.iNK art print of a stern owl behind ribbon banners and a chain with a winged spade dollar pendant",
+     note:"Owl and ribbons. Winged spade pendant on a chain.", print:true},
+    {id:"damink-knimad-papermode-wall-art-print", name:"KNi.MAD Papermode Wall Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[433],
+     alt:"Black-and-white DAM.iNK KNi.MAD Papermode graffiti sprayed across a brick wall with wing outlines and a dollar sign",
+     note:"Papermode on brick. Wings and a dollar sign.", print:true},
+    {id:"damink-madink-knimad-brick-wall-art-print", name:"MAD.iNK Brick Wall Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[434],
+     alt:"DAM.iNK MAD.iNK KNi.MAD graffiti in black and white drip lettering across a dark red brick wall",
+     note:"MAD.iNK over KNi.MAD. Drip lettering on dark brick.", print:true},
+    {id:"damink-knimad-spray-wall-art-print", name:"KNi.MAD Spray Wall Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[435],
+     alt:"Black-and-white DAM.iNK KNi.MAD spray-painted lettering across a weathered brick wall",
+     note:"Spray wall lettering. DAM.iNK over KNi.MAD.", print:true},
+    {id:"damink-death-angel-winged-dollar-seal-art-print", name:"Death$ Angel$ Winged Dollar Seal Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[436],
+     alt:"DAM.iNK Death$ Angel$ art print of a winged dollar seal in distressed metal lettering on a dark concrete wall",
+     note:"Winged dollar seal. Death$ Angel$ in distressed metal.", print:true},
+    {id:"damink-red-scorpion-collector-case-concept", name:"Red Scorpion Collector Case Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[437],
+     alt:"DAM.iNK concept piece showing an open collector case of black and red scorpion-themed pieces laid in foam",
+     note:"Collector case concept. Red scorpion set in foam.", print:true},
+    {id:"damink-floral-owl-wing-motorcycle-concept-art-print", name:"Floral Owl Wing Motorcycle Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[438],
+     alt:"DAM.iNK concept art print of a white and gold floral owl motorcycle with wide feathered wings and a spade emblem",
+     note:"Floral owl motorcycle concept. Gold wings and spade emblem.", print:true},
+    {id:"damink-black-lace-bat-wing-gown", name:"Black Lace Bat-Wing Gown", label:"Tops", cats:["Tops"], img:window.DAM_IMGS[439],
+     alt:"Black DAM.iNK lace gown with red and gold embroidery, sheer panels, long draped sleeves, and wide bat wings on a mannequin",
+     note:"Black lace gown. Bat wings and red-gold embroidery."},
+    {id:"damink-knimad-winged-dollar-lifted-truck-art-print", name:"KNi.MAD Winged Dollar Truck Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[440],
+     alt:"DAM.iNK KNi.MAD art print of a black lifted truck on grass under green trees, with a gold winged dollar emblem and DAM.iNK KNi.MAD lettering on the door",
+     note:"Lifted truck portrait. Gold winged dollar on black.", print:true},
+    {id:"damink-death-winged-cross-shirt-pants-set", name:"Death$ Winged Cross Shirt & Pants Set", label:"Sets", cats:["Sets"], img:window.DAM_IMGS[441],
+     alt:"Black and red DAM.iNK Death$ short-sleeve shirt and pants set with white winged crosses, a winged dollar emblem, an ace card, and graffiti lettering",
+     note:"Shirt and pants. Winged crosses and graffiti lettering."},
+    {id:"damink-death-angel-winged-dollar-ace-zip-hoodie-tracksuit-set", name:"Death$ Angel$ Ace Zip Tracksuit Set", label:"Sets", cats:["Sets","Hoodies"], img:window.DAM_IMGS[442],
+     alt:"Black and white DAM.iNK Death$ Angel$ zip hoodie tracksuit set with large white wings, a winged dollar emblem, and ace of spades cards",
+     note:"Zip hoodie and pants. White wings, dollar, and aces."},
+    {id:"damink-death-angel-ace-armored-truck-concept-art-print", name:"Death$ Angel$ Ace Armored Truck Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[443],
+     alt:"DAM.iNK Death$ Angel$ concept art print of an armored truck with an ornate ace of spades on the hood and patterned side panels in a stone street",
+     note:"Armored truck concept. Ornate ace on the hood.", print:true},
+    {id:"damink-death-angel-ace-three-wheel-roadster-concept-art-print", name:"Death$ Angel$ Ace Roadster Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[444],
+     alt:"DAM.iNK Death$ Angel$ concept art print of a black three-wheel roadster in a workshop, with an ornate red and gold ace of spades on the hood and green knotwork trim",
+     note:"Three-wheel roadster concept. Ornate ace on the hood.", print:true},
+    {id:"damink-death-angel-scorpion-ace-card-art-print", name:"Death$ Angel$ Scorpion Ace Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[445],
+     alt:"DAM.iNK Death$ Angel$ art print of a weathered ace of spades card with a scorpion inside an ornate spade, standing on a workbench beside a DAM.iNK stamp and ink bottle",
+     note:"Scorpion ace card. Weathered and stamped.", print:true},
+    {id:"damink-struggle-angel-demon-battle-art-print", name:"Struggle Angel Demon Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[446],
+     alt:"DAM.iNK black-and-white engraved art print of a winged angel with a raised sword facing a horned demon with a trident, inside a knotwork border with a Struggle banner",
+     note:"Angel against demon. The Struggle, in ink.", print:true},
+    {id:"damink-liberty-or-death-skull-portrait-art-print", name:"Liberty Or Death Skull Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[447],
+     alt:"DAM.iNK engraved art print of a skull portrait in a powdered wig inside an ornate knotwork frame, with a Liberty or Death banner and DAM.iNK stamp",
+     note:"Liberty or Death. Skull portrait in knotwork.", print:true},
+    {id:"damink-loose-lips-sink-ships-art-print", name:"Loose Lips Sink Ships Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[448],
+     alt:"DAM.iNK black-and-white art print of lips gripping a dagger above a sinking ship, with Loose Lips Sink Ships lettering, a knotwork border, and a DAM.iNK Art Collective seal",
+     note:"Loose lips sink ships. Dagger, lips, and a sinking ship.", print:true},
+    {id:"damink-moon-witch-knotwork-art-print", name:"Moon Witch Knotwork Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[449],
+     alt:"DAM.iNK art print of a braided moon witch seated before a crescent moon, framed by black knotwork with a DAM.iNK Art seal",
+     note:"Moon witch in knotwork. Tricks, no treats.", print:true},
+    {id:"damink-salvic-valkyrie-raven-skulls-art-print", name:"Salvic Valkyrie Raven Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[450],
+     alt:"DAM.iNK Salvic grey engraved art print of an armored winged valkyrie holding a sword over a pile of skulls, with a raven and skull above her helmet inside a knotwork border",
+     note:"Salvic valkyrie. Raven, sword, and skulls.", print:true},
+    {id:"damink-pink-scorpion-tail-pickup-concept-art-print", name:"Pink Scorpion Tail Pickup Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[451],
+     alt:"DAM.iNK concept art print of a pink angular pickup shown from the front and rear, with turquoise floral scrollwork, DAM.iNK lettering, wire wheels, and a segmented scorpion tail with a glowing pink stinger over the bed",
+     note:"Pink scorpion pickup concept. Turquoise scrollwork, glowing stinger.", print:true},
+    {id:"damink-green-scorpion-desert-truck-concept-art-print", name:"Green Scorpion Desert Truck Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[452],
+     alt:"DAM.iNK concept art print of a green scaled armored desert truck with red glowing eyes, oversized front tires, a tracked rear wheel, and a raised scorpion tail with a green glowing stinger on cracked earth under a storm sky",
+     note:"Green scorpion desert truck. Scales, tracks, storm light.", print:true},
+    {id:"damink-castle-dragon-crystal-pendant-art-print", name:"Castle Dragon Pendant Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[453],
+     alt:"DAM.iNK art print of a silver castle-topped pendant held between fingers, with claw prongs gripping a golden crystal carved with a dragon and castle, a pink-orange faceted stone, and gold nugget details on a braided chain",
+     note:"Castle dragon crystal pendant. Carved stone, silver claws.", print:true},
+    {id:"damink-pink-cyberspace-scorpion-truck-concept-art-print", name:"Pink Cyberspace Scorpion Truck Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[454],
+     alt:"DAM.iNK concept art print of a black angular desert truck with pink ornate patterning, Cyberspace and DAM.iNK lettering, a red light bar, a tracked rear wheel, and a scorpion tail with a glowing pink stinger kicking up dust on cracked earth",
+     note:"Cyberspace scorpion truck. Pink pattern on cracked earth.", print:true},
+    {id:"damink-black-scorpion-roadster-concept-art-print", name:"Black Scorpion Roadster Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[455],
+     alt:"DAM.iNK concept art print of a black open-top scorpion roadster with patterned body panels, DAM.iNK lettering, red glowing eyes, and a helmeted driver, its segmented tail and red stinger raised over a desert highway at sunset",
+     note:"Black scorpion roadster. Sunset run, red stinger.", print:true},
+    {id:"damink-patterned-angular-desert-truck-concept-art-print", name:"Patterned Angular Desert Truck Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[456],
+     alt:"DAM.iNK concept art print of a black angular desert truck with ornate multicolored patterning along its sides, DAM.iNK lettering, a red front light bar, oversized tires, and a tracked rear wheel on cracked earth under a storm sky",
+     note:"Patterned angular desert truck. Ornate sides, red light bar.", print:true},
+    {id:"damink-death-scorpion-roadster-concept-art-print", name:"Death Scorpion Roadster Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[457],
+     alt:"DAM.iNK concept art print of a matte black open-top scorpion roadster with Death lettering and a scorpion graphic on its side, red glowing eyes, a helmeted driver, and a segmented tail with a red stinger over a desert highway at sunset",
+     note:"Death scorpion roadster. Black on black, red stinger.", print:true},
+    {id:"damink-hooded-wraith-seal-art-print", name:"Hooded Wraith Seal Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[458],
+     alt:"Black and white DAM.iNK art print of a hooded wraith in tattered flowing robes against a starry void, with a circular DAM.iNK knotwork seal in the lower corner",
+     note:"Hooded wraith. Tattered robes, DAM.iNK seal.", print:true},
+    {id:"damink-one-life-one-chance-tattoo-collage-art-print", name:"One Life One Chance Tattoo Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[459],
+     alt:"DAM.iNK tattoo collage art print with a One Life One Chance banner, ace of spades cards, owls, dice, an hourglass with a brain, roses, a lion, and hundred-dollar bills",
+     note:"One Life One Chance. Tattoo collage, aces and owls.", print:true},
+    {id:"light-over-ruin-art-print", name:"Light Over Ruin Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[460],
+     alt:"Black and white DAM.iNK Street and Tattoo Collective art print of a winged angel holding a fallen armored knight over ruined city rubble, with a raven and compass rose",
+     note:"Light over ruin. Winged angel, fallen knight.", print:true},
+    {id:"halo-hood-art-print", name:"Halo Hood Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[461],
+     alt:"DAM.iNK art print of a hooded winged figure with a glowing halo crouching on a marble Street and Tattoo Collective plinth, Est. 2023",
+     note:"Halo hood. Wings up on marble. Est. 2023.", print:true},
+    {id:"bandana-bunny-art-print", name:"Bandana Bunny Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[462],
+     alt:"DAM.iNK Tattoo and Artistry art print of a bat-winged bunny in a pink hoodie and spade bandana mask crouching inside a knotwork frame",
+     note:"Bandana bunny. Pink hoodie, bat wings.", print:true},
+    {id:"i-am-the-hustle-art-print", name:"I Am The Hustle Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[463],
+     alt:"Black and white DAM.iNK art print of a winged hooded reaper with a scythe standing over poker chips under I Am The Hustle lettering",
+     note:"I am the hustle. Winged reaper, poker chips.", print:true},
+    {id:"crowned-cherubs-art-print", name:"Crowned Cherubs Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[464],
+     alt:"Greyscale DAM.iNK art print of tattooed cherub statues wearing crowns and halos around a rose-framed DAM.iNK crest",
+     note:"Crowned cherubs. Tattooed stone, roses.", print:true},
+    {id:"liquid-gold-art-print", name:"Liquid Gold Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[465],
+     alt:"DAM.iNK art print of chrome and gold liquid drip lettering with gears and ink bottles on black",
+     note:"Liquid gold. Chrome drip lettering.", print:true},
+    {id:"thug-life-red-lips-art-print", name:"Thug Life Red Lips Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[466],
+     alt:"DAM.iNK art print of a bat-winged portrait with red lips and nails, tattooed hands with a rose and sacred heart, over banknotes in a gothic frame",
+     note:"Thug life. Red lips, bat wings, tattooed hands.", print:true},
+    {id:"split-soul-art-print", name:"Split Soul Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[467],
+     alt:"DAM.iNK Est. 2023 art print split down the middle between a red horned demon and a white feather-winged angel under Tattoo and Artistry lettering",
+     note:"Split soul. Red demon, white angel. Est. 2023.", print:true},
+    {id:"silver-skull-pin-up-art-print", name:"Silver Skull Pin-Up Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[468],
+     alt:"DAM.iNK art print of a silver-haired tattooed pin-up in black lace seated on glossy black skulls beside candles and an ink bottle",
+     note:"Silver skull pin-up. Black lace, candlelight.", print:true},
+    {id:"feather-crown-warrior-art-print", name:"Feather Crown Warrior Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[469],
+     alt:"Black and white DAM.iNK art print of a winged armored warrior wearing a tall feather crown and engraved armor",
+     note:"Feather crown warrior. Wings and engraved armor.", print:true},
+    {id:"queen-of-hearts-jester-art-print", name:"Queen of Hearts Jester Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[470],
+     alt:"DAM.iNK Tattoo and Artistry art print of a bat-winged jester in a heart-covered corset holding aces over roses, dice, and clown masks",
+     note:"Queen of hearts jester. Aces, dice, bat wings.", print:true},
+    {id:"purple-reign-heels-art-print", name:"Purple Reign Heels Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[471],
+     alt:"DAM.iNK Tattoo and Artistry art print of crowned purple tattoo machines crossed over jeweled platform heels, a money bag, and cash",
+     note:"Purple reign heels. Crowned machines, money bag.", print:true},
+    {id:"dead-mans-aces-art-print", name:"Dead Man's Aces Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[472],
+     alt:"DAM.iNK art print of a clown girl holding four aces with a skeleton hand, red dice, roses, and a pink-winged figure above",
+     note:"Dead man's aces. Clown girl, skeleton hand.", print:true},
+    {id:"pink-jester-court-art-print", name:"Pink Jester Court Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[473],
+     alt:"DAM.iNK Tattoo and Artistry art print of a grinning jester flanked by pink winged jesters, skeleton hands holding aces, roses, and dice",
+     note:"Pink jester court. Aces, roses, skeleton hands.", print:true},
+    {id:"leather-wing-crew-art-print", name:"Leather Wing Crew Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[474],
+     alt:"DAM.iNK art print of six winged rocker women in leather jackets with tattoos, horns-up hands, and a jeweled DAM.iNK crest",
+     note:"Leather wing crew. Six rockers, wings up.", print:true},
+    {id:"fire-wing-guardian-art-print", name:"Fire Wing Guardian Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[475],
+     alt:"DAM.iNK art print of a tattooed guardian with flaming wings carrying his partner through lightning over mountain peaks",
+     note:"Fire wing guardian. Lightning, flaming wings.", print:true},
+    {id:"slavic-heart-art-print", name:"Slavic Heart Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[476],
+     alt:"Black and white DAM.iNK Slavic Heart art print of an angel embracing a horned demon inside heart-shaped wings with folk embroidery motifs",
+     note:"Slavic heart. Angel and demon, heart wings.", print:true},
+    {id:"hooded-halo-sword-art-print", name:"Hooded Halo Sword Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[477],
+     alt:"Black and white DAM.iNK Original Slavic Art print of a hooded winged swordswoman with a glowing halo inside a knotwork frame",
+     note:"Hooded halo sword. Original Slavic art.", print:true},
+    {id:"wolf-justice-art-print", name:"Wolf Justice Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[478],
+     alt:"Black and white DAM.iNK Original Slavic Art print of blindfolded winged justice with sword and scales beneath a skull-crowned woman flanked by wolves",
+     note:"Wolf justice. Blindfold, scales, wolves.", print:true},
+    {id:"skull-and-serpent-art-print", name:"Skull and Serpent Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[479],
+     alt:"Black and white DAM.iNK art print of a winged woman cradling a skull above a serpent and a ram skull with a cross and rose",
+     note:"Skull and serpent. Ram skull, cross, rose.", print:true},
+    {id:"folk-reaper-bloom-art-print", name:"Folk Reaper Bloom Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[480],
+     alt:"DAM.iNK art print of a hooded skull reaper with skeletal hands and copper blooms framed by folk-pattern diamonds, suns, horses, and birds",
+     note:"Folk reaper bloom. Hooded skull, folk pattern.", print:true},
+    {id:"warrior-beast-collage-art-print", name:"Warrior Beast Collage Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[481],
+     alt:"Black and white DAM.iNK art print collage of shieldmaidens and a spearman with a bear, wolves, a tiger, and an eagle over a DAM.iNK seal",
+     note:"Warrior beast collage. Shieldmaidens, bear, wolf, tiger.", print:true},
+    {id:"red-thread-justice-art-print", name:"Red Thread Justice Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[482],
+     alt:"DAM.iNK art print of blindfolded winged justice with sword and scales above skeletons and skulls, framed by red folk embroidery patterns and DAM.iNK stamps",
+     note:"Red thread justice. Blindfold, scales, folk embroidery.", print:true},
+    {id:"stitched-bat-queen-art-print", name:"Stitched Bat Queen Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[483],
+     alt:"Black and white DAM.iNK art print portrait of a bat-winged queen with a stitched smile, ornate crown, and skulls inside a knotwork folk frame",
+     note:"Stitched bat queen. Bat wings, skulls, knotwork frame.", print:true},
+    {id:"nyx-knot-seal-art-print", name:"NYX Knot Seal Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[484],
+     alt:"DAM.iNK NYX art print of a blue Celtic knot seal with braided circular border stamped on paper over a wooden desk",
+     note:"NYX knot seal. Blue Celtic knot, stamped seal.", print:true},
+    {id:"artist-collective-star-seal-art-print", name:"Artist Collective Star Seal Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[485],
+     alt:"DAM.iNK Artist Collective art print of a blue eight-pointed star stamp seal, Est. 2024, Moscow to San Bernardino, beside its brass stamp",
+     note:"Artist Collective star seal. Est. 2024 stamp.", print:true},
+    {id:"death-dollar-crown-art-print", name:"Death Dollar Crown Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[486],
+     alt:"Black and white DAM.iNK art print portrait of a crowned winged Death dollar queen with black tear streaks, bats, and gothic Death lettering",
+     note:"Death dollar crown. Crowned wings, black tears.", print:true},
+    {id:"hali-brick-portrait-art-print", name:"HALI Brick Portrait Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[487],
+     alt:"DAM.iNK art print portrait of a smiling yellow brick figure with long brown hair, black jacket, and HALI lettered on her cheek",
+     note:"HALI brick portrait. Brown hair, black jacket.", print:true},
+    {id:"thorn-rose-figure-art-print", name:"Thorn Rose Figure Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[488],
+     alt:"DAM.iNK art print of a yellow brick figure with a giant red rose head and green leaves wrapped in spiked thorn rings",
+     note:"Thorn rose figure. Rose head, thorn rings.", print:true},
+    {id:"folk-wing-brick-queen-art-print", name:"Folk Wing Brick Queen Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[489],
+     alt:"DAM.iNK art print of a winged yellow brick figure with pink and black hair seated among skulls, red roses, birds, and folk patterns on green",
+     note:"Folk wing brick queen. Pink hair, skulls, roses.", print:true},
+    {id:"dragon-brick-warrior-art-print", name:"Dragon Brick Warrior Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[490],
+     alt:"DAM.iNK art print of a red-haired yellow brick warrior in grey armor standing before a brown dragon with spread wings",
+     note:"Dragon brick warrior. Red hair, dragon wings.", print:true},
+    {id:"storm-wing-trio-dark-art-print", name:"Storm Wing Trio Dark Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[491],
+     alt:"Dark DAM.iNK art print of a winged horned brick figure in a DAM.iNK top flanked by two small brick figures under lightning",
+     note:"Storm wing trio, dark. Horns, lightning, two small figures.", print:true},
+    {id:"storm-wing-trio-light-art-print", name:"Storm Wing Trio Light Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[492],
+     alt:"Light DAM.iNK art print of a winged horned yellow brick figure in a DAM.iNK top flanked by two small brick figures under lightning",
+     note:"Storm wing trio, light. Horns, lightning, two small figures.", print:true},
+    {id:"crow-skull-brick-queen-art-print", name:"Crow Skull Brick Queen Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[493],
+     alt:"DAM.iNK art print of a yellow brick queen in a black corset with skulls in her brown hair, black wings, and crows around her",
+     note:"Crow skull brick queen. Crows, skulls, corset.", print:true},
+    {id:"braided-ink-brick-doll-art-print", name:"Braided Ink Brick Doll Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[494],
+     alt:"DAM.iNK art print of a yellow brick doll with red braids, dragonfly face tattoo, inked arms, lace-up corset, and chain skirt",
+     note:"Braided ink brick doll. Braids, dragonfly tattoo.", print:true},
+    {id:"red-wing-hush-brick-art-print", name:"Red Wing Hush Brick Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[495],
+     alt:"DAM.iNK Tattoo Collective art print of a red bat-winged yellow brick figure with cross tattoos holding a hush finger to her lips beside a DAM.iNK seal",
+     note:"Red wing hush brick. Tattoo Collective, bat wings.", print:true},
+    {id:"red-wing-hush-stitch-art-print", name:"Red Wing Hush Stitch Art Print", label:"Art Prints", cats:["Art Prints"], img:window.DAM_IMGS[496],
+     alt:"Crochet-style DAM.iNK Tattoo Collective art print of a red bat-winged stitched figure with cross tattoos holding a hush finger to her lips beside a DAM.iNK seal",
+     note:"Red wing hush stitch. Crochet style, bat wings.", print:true}
+  ];
+
+  var FILTERS = ["All","Tees","Tops","Hoodies","Sets","Swim","Bottoms","Footwear","Accessories","Art Prints"];
+
+  /* category pricing (USD); multi-category pieces take the highest applicable price */
+  var CATEGORY_PRICES = {Tees:45, Tops:40, Hoodies:85, Sets:120, Swim:65, Bottoms:75, Footwear:180, Accessories:35};
+  var PRINT_PRICES = {Small:25, Medium:45, Large:75};
+  var PRICE_EXCEPTIONS = {faith:95, "fire-angel":75};
+  function priceFor(p, size){
+    if (PRICE_EXCEPTIONS[p.id] != null) return PRICE_EXCEPTIONS[p.id];
+    if (p.print) return PRINT_PRICES[size] || PRINT_PRICES.Medium;
+    var best = 0;
+    p.cats.forEach(function(c){ if (CATEGORY_PRICES[c] > best) best = CATEGORY_PRICES[c]; });
+    return best;
+  }
+  function money(n){ return "$" + n; }
+  function cardPrice(p){ return p.print ? "From " + money(PRINT_PRICES.Small) : money(priceFor(p)); }
+  function updateQuickPrice(){
+    if (current) document.getElementById("quickPrice").textContent = money(priceFor(current, selectedSize));
+  }
+
+  /* marquee */
+  var words = "WILD HEART <b>†</b> HER GUARDIAN <b>†</b> FAITH <b>†</b> FOREVER FREE <b>†</b> ";
+  var chunk = "";
+  for (var i=0;i<4;i++) chunk += "<span>"+words+"</span>";
+  document.getElementById("marqueeTrack").innerHTML = chunk + chunk;
+
+  /* grid */
+  var grid = document.getElementById("grid");
+  PRODUCTS.forEach(function(p){
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "card reveal";
+    card.dataset.cats = p.cats.join(",");
+    card.dataset.search = (p.name + " " + p.label + " " + p.cats.join(" ")).toLowerCase();
+    card.setAttribute("aria-label", "Quick view: " + p.name + ", " + p.label + ", " + cardPrice(p));
+    card.innerHTML =
+      '<span class="ph"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" decoding="async">' +
+      '<span class="tag">'+p.label+'</span></span>' +
+      '<span class="meta"><span class="name">'+p.name+'</span>' +
+      '<span class="cat">'+p.label+'</span>' +
+      '<span class="price">'+cardPrice(p)+'</span></span>';
+    card.addEventListener("click", function(){ openQuick(p); });
+    grid.appendChild(card);
+  });
+
+  /* search + category filters (work together) */
+  var filtersEl = document.getElementById("filters");
+  var emptyNote = document.getElementById("emptyNote");
+  var searchInput = document.getElementById("shopSearch");
+  var searchClear = document.getElementById("searchClear");
+  var activeFilter = "All";
+
+  function applyFilters(){
+    var query = searchInput.value.trim().toLowerCase();
+    var terms = query ? query.split(/\s+/) : [];
+    var visible = 0;
+    grid.querySelectorAll(".card").forEach(function(card){
+      var inCategory = activeFilter==="All" || card.dataset.cats.split(",").indexOf(activeFilter) !== -1;
+      var inSearch = terms.every(function(term){ return card.dataset.search.indexOf(term) !== -1; });
+      var show = inCategory && inSearch;
+      card.classList.toggle("hide", !show);
+      if (show) visible++;
+    });
+    emptyNote.textContent = query
+      ? "No matches for \u201C" + searchInput.value.trim() + "\u201D."
+      : "No matches.";
+    emptyNote.classList.toggle("show", visible===0);
+    searchClear.hidden = searchInput.value.length === 0;
+  }
+
+  FILTERS.forEach(function(f, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "filter";
+    b.textContent = f;
+    b.setAttribute("aria-pressed", idx===0 ? "true" : "false");
+    b.addEventListener("click", function(){
+      filtersEl.querySelectorAll(".filter").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true");
+      activeFilter = f;
+      applyFilters();
+    });
+    filtersEl.appendChild(b);
+  });
+
+  searchInput.addEventListener("input", applyFilters);
+  searchInput.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && searchInput.value){
+      searchInput.value = "";
+      applyFilters();
+    }
+  });
+  searchClear.addEventListener("click", function(){
+    searchInput.value = "";
+    applyFilters();
+    searchInput.focus();
+  });
+
+  /* overlays */
+  var scrim = document.getElementById("scrim");
+  var quick = document.getElementById("quick");
+  var drawer = document.getElementById("drawer");
+  var current = null;
+  var selectedSize = null;
+  var lastFocus = null;
+
+  function lock(on){ document.body.classList.toggle("locked", on); }
+  function showScrim(on){ scrim.classList.toggle("open", on); }
+
+  function openQuick(p){
+    current = p;
+    lastFocus = document.activeElement;
+    document.getElementById("quickImg").src = p.img;
+    document.getElementById("quickImg").alt = p.alt;
+    document.getElementById("quickCat").textContent = p.label;
+    document.getElementById("quickName").textContent = p.name;
+    document.getElementById("quickNote").textContent = p.note;
+    document.getElementById("sizeLabel").textContent = p.shoe ? "Shoe size (US)" : (p.print ? "Print size" : "Size");
+    var sizesEl = document.getElementById("sizes");
+    sizesEl.innerHTML = "";
+    var sizes = p.shoe ? SHOE_SIZES : (p.print ? PRINT_SIZES : CLOTHING_SIZES);
+    selectedSize = p.shoe ? "9" : (p.print ? "Medium" : "M");
+    updateQuickPrice();
+    sizes.forEach(function(s){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "size";
+      b.textContent = s;
+      b.setAttribute("aria-pressed", s===selectedSize ? "true" : "false");
+      b.setAttribute("aria-label", "Size " + s);
+      b.addEventListener("click", function(){
+        selectedSize = s;
+        updateQuickPrice();
+        sizesEl.querySelectorAll(".size").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+      });
+      sizesEl.appendChild(b);
+    });
+    quick.hidden = false;
+    requestAnimationFrame(function(){ quick.classList.add("open"); showScrim(true); });
+    lock(true);
+    document.getElementById("quickClose").focus();
+  }
+  function closeQuick(){
+    quick.classList.remove("open");
+    if (!drawer.classList.contains("open")) { showScrim(false); lock(false); }
+    setTimeout(function(){ quick.hidden = true; }, 320);
+    if (lastFocus) lastFocus.focus();
+  }
+
+  /* bag */
+  var bag = [];
+  var bagCount = document.getElementById("bagCount");
+  var bagItems = document.getElementById("bagItems");
+  var bagSubtotal = document.getElementById("bagSubtotal");
+  var bagSubtotalAmt = document.getElementById("bagSubtotalAmt");
+
+  function renderBag(){
+    bagCount.textContent = String(bag.length);
+    bagItems.innerHTML = "";
+    bagSubtotal.hidden = !bag.length;
+    bagSubtotalAmt.textContent = money(bag.reduce(function(sum, item){ return sum + item.price; }, 0));
+    if (!bag.length){
+      var e = document.createElement("p");
+      e.className = "bag-empty";
+      e.textContent = "Your bag is empty. Tap a piece to add it.";
+      bagItems.appendChild(e);
+      return;
+    }
+    bag.forEach(function(item, idx){
+      var row = document.createElement("div");
+      row.className = "bag-item";
+      row.innerHTML = '<img src="'+item.img+'" alt="">' +
+        '<div><div class="bi-name">'+item.name+'</div>' +
+        '<div class="bi-size">Size '+(item.shoe ? "US " : "")+item.size+' · '+money(item.price)+'</div></div>';
+      var rm = document.createElement("button");
+      rm.type = "button";
+      rm.className = "remove";
+      rm.textContent = "Remove";
+      rm.setAttribute("aria-label", "Remove " + item.name + " size " + item.size + " from bag");
+      rm.addEventListener("click", function(){ bag.splice(idx,1); renderBag(); });
+      row.appendChild(rm);
+      bagItems.appendChild(row);
+    });
+  }
+  renderBag();
+
+  function openDrawer(){
+    lastFocus = document.activeElement;
+    drawer.hidden = false;
+    requestAnimationFrame(function(){ drawer.classList.add("open"); showScrim(true); });
+    lock(true);
+    document.getElementById("drawerClose").focus();
+  }
+  function closeDrawer(){
+    drawer.classList.remove("open");
+    if (!quick.classList.contains("open")) { showScrim(false); lock(false); }
+    setTimeout(function(){ drawer.hidden = true; }, 420);
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.getElementById("addBtn").addEventListener("click", function(){
+    if (!current) return;
+    bag.push({name:current.name, img:current.img, size:selectedSize, shoe:!!current.shoe, price:priceFor(current, selectedSize)});
+    renderBag();
+    quick.classList.remove("open");
+    setTimeout(function(){ quick.hidden = true; }, 320);
+    openDrawer();
+  });
+  document.getElementById("quickClose").addEventListener("click", closeQuick);
+  document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+  document.getElementById("bagBtn").addEventListener("click", openDrawer);
+  scrim.addEventListener("click", function(){
+    if (quick.classList.contains("open")) closeQuick();
+    if (drawer.classList.contains("open")) closeDrawer();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){
+      if (quick.classList.contains("open")) closeQuick();
+      if (drawer.classList.contains("open")) closeDrawer();
+    }
+  });
+
+  /* drop list */
+  var form = document.getElementById("dropForm");
+  var msg = document.getElementById("dropMsg");
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = document.getElementById("dropEmail").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      msg.textContent = "Enter a valid email address.";
+      msg.classList.add("err");
+      return;
+    }
+    msg.classList.remove("err");
+    msg.textContent = "Got it, " + email + ". This form does not send or save your email yet.";
+    form.reset();
+  });
+
+  /* reveal on scroll */
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || !("IntersectionObserver" in window)){
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  }
+
+  /* pause motion when tab hidden */
+  document.addEventListener("visibilitychange", function(){
+    document.body.classList.toggle("paused", document.hidden);
+  });
+})();
+</script>
+</body>
+</html>
